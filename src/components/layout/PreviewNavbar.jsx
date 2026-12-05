@@ -321,7 +321,7 @@ export default function PreviewNavbar({ pack }) {
             href={pack.checkoutUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2.5 rounded-xl bg-[#F98B1D] hover:bg-[#E0760C] text-[#1A1A1A] font-pixel text-[10px] sm:text-[11px] uppercase tracking-wider pl-3.5 pr-1.5 py-1.5 transition-colors shadow-2xs"
+            className="hidden group sm:inline-flex items-center gap-2.5 rounded-xl bg-[#F98B1D] hover:bg-[#E0760C] text-[#1A1A1A] font-pixel text-[10px] sm:text-[11px] uppercase tracking-wider pl-3.5 pr-1.5 py-1.5 transition-colors shadow-2xs"
           >
             <LuShoppingBag className="w-3.5 h-3.5 hidden sm:block" />
             <span>GET PACK · {pack.price}</span>
