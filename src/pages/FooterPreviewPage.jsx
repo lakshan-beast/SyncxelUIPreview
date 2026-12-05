@@ -228,6 +228,105 @@
 //   );
 // }
 
+// import React, { useState } from "react";
+// import ComponentPreviewSandbox from "../components/sandbox/ComponentsPreviewSandbox";
+// import PreviewLayout from "../components/layout/PreviewLayout";
+
+// import FooterDesign01 from "../library/FootersDesigns/FooterDesign01";
+// import FooterDesign02 from "../library/FootersDesigns/FooterDesign02";
+// import FooterDesign03 from "../library/FootersDesigns/FooterDesign03";
+// import FooterDesign04 from "../library/FootersDesigns/FooterDesign04";
+// import FooterDesign05 from "../library/FootersDesigns/FooterDesign05";
+
+// import { uiPacksData } from "../data/packs";
+
+// export default function FooterPreviewPage() {
+//   const [copiedLink, setCopiedLink] = useState(false);
+
+//   const footerPack = uiPacksData.find(
+//     (pack) => pack.id === "footer-pack-01"
+//   );
+
+//   const handleBackToMain = () => {
+//     window.location.href = "https://syncxel.vercel.app/ui-packs";
+//   };
+
+//   const handleShare = async () => {
+//     try {
+//       await navigator.clipboard.writeText(window.location.href);
+//       setCopiedLink(true);
+//       window.setTimeout(() => setCopiedLink(false), 2000);
+//     } catch (error) {
+//       console.error("Unable to copy preview link:", error);
+//     }
+//   };
+
+//   const designs = [
+//     {
+//       id: "footer-01",
+//       title: "Footer Design 01",
+//       component: <FooterDesign01 />,
+//     },
+//     {
+//       id: "footer-02",
+//       title: "Footer Design 02",
+//       component: <FooterDesign02 />,
+//     },
+//     {
+//       id: "footer-03",
+//       title: "Footer Design 03",
+//       component: <FooterDesign03 />,
+//     },
+//     {
+//       id: "footer-04",
+//       title: "Footer Design 04",
+//       component: <FooterDesign04 />,
+//     },
+//     {
+//       id: "footer-05",
+//       title: "Footer Design 05",
+//       component: <FooterDesign05 />,
+//     },
+//   ];
+
+//   return (
+//     <PreviewLayout
+//       pack={footerPack}
+//       designCount={designs.length}
+//       statusText="build_passing // footer_sandbox"
+//       copiedLink={copiedLink}
+//       onShare={handleShare}
+//       onBack={handleBackToMain}
+//     >
+//       <div className="space-y-12 w-full">
+//         {designs.map((design, index) => (
+//           <section key={design.id} className="scroll-mt-24">
+//             <div className="mb-4 flex flex-wrap items-center justify-between gap-3 px-1">
+//               <div className="flex items-center gap-3">
+//                 <span className="font-mono text-xs font-bold text-blue-600">
+//                   {String(index + 1).padStart(2, "0")}
+//                 </span>
+
+//                 <h2 className="font-exo text-sm font-bold text-slate-800 sm:text-base">
+//                   {design.title}
+//                 </h2>
+//               </div>
+
+//               <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[10px] font-semibold text-emerald-700">
+//                 LIVE PREVIEW
+//               </span>
+//             </div>
+
+//             <ComponentPreviewSandbox title={design.id.replace("-", "_")}>
+//               {design.component}
+//             </ComponentPreviewSandbox>
+//           </section>
+//         ))}
+//       </div>
+//     </PreviewLayout>
+//   );
+// }
+
 import React, { useState } from "react";
 import ComponentPreviewSandbox from "../components/sandbox/ComponentsPreviewSandbox";
 import PreviewLayout from "../components/layout/PreviewLayout";
@@ -243,9 +342,7 @@ import { uiPacksData } from "../data/packs";
 export default function FooterPreviewPage() {
   const [copiedLink, setCopiedLink] = useState(false);
 
-  const footerPack = uiPacksData.find(
-    (pack) => pack.id === "footer-pack-01"
-  );
+  const footerPack = uiPacksData.find((pack) => pack.id === "footer-pack-01");
 
   const handleBackToMain = () => {
     window.location.href = "https://syncxel.vercel.app/ui-packs";
@@ -292,27 +389,27 @@ export default function FooterPreviewPage() {
   return (
     <PreviewLayout
       pack={footerPack}
+      designs={designs}
       designCount={designs.length}
-      statusText="build_passing // footer_sandbox"
+      statusText="BUILD PASSING // FOOTER SANDBOX"
       copiedLink={copiedLink}
       onShare={handleShare}
-      onBack={handleBackToMain}
-    >
+      onBack={handleBackToMain}>
       <div className="space-y-12 w-full">
         {designs.map((design, index) => (
-          <section key={design.id} className="scroll-mt-24">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 px-1">
+          <section key={design.id} id={design.id} className="scroll-mt-24">
+            <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3 px-1">
               <div className="flex items-center gap-3">
-                <span className="font-mono text-xs font-bold text-blue-600">
+                <span className="rounded bg-[#1A1A1A] px-2 py-0.5 font-mono text-xs font-bold text-[#F98B1D]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
 
-                <h2 className="font-exo text-sm font-bold text-slate-800 sm:text-base">
+                <h2 className="text-sm font-bold text-[#1A1A1A] sm:text-base">
                   {design.title}
                 </h2>
               </div>
 
-              <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[10px] font-semibold text-emerald-700">
+              <span className="rounded-lg border border-emerald-700/25 bg-emerald-600/12 px-2.5 py-1 font-mono text-[10px] font-bold text-emerald-900">
                 LIVE PREVIEW
               </span>
             </div>

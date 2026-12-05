@@ -1,4 +1,4 @@
-
+/* 
 @import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Sansation:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap");
 
 @import "tailwindcss";
@@ -29,4 +29,38 @@ body {
 
 #sandbox-root {
   min-height: 100vh;
+} */
+
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Exo+2:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:wght@400;500;600;700&family=Sansation:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Silkscreen:wght@400;700&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --font-exo: "Exo 2", sans-serif;
+  --font-bricolage: "Bricolage Grotesque", sans-serif;
+  --font-sansation: "Sansation", sans-serif;
+  --font-baloo: "Baloo 2", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-pixel: "Silkscreen", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #ffffff;
+  font-family: var(--font-baloo), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#sandbox-root {
+  min-height: 100%;
 }

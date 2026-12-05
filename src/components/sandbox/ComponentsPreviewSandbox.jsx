@@ -232,49 +232,133 @@
 //   );
 // }
 
+// import { useState } from "react";
+// import { motion } from "framer-motion";
+
+// import PreviewFrame from "./PreviewFrame";
+// import PreviewToolbar from "./PreviewToolbar";
+// import ViewPortControl from "./ViewPortControl";
+
+// export default function ComponentsPreviewSandbox({
+//   children,
+//   title,
+// }) {
+//   const [widthMode, setWidthMode] = useState("full");
+
+//   const viewportWidth = {
+//     full: "100%",
+//     md: "768px",
+//     sm: "384px",
+//   };
+
+//   return (
+//     <div className="mb-12 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+//       <div className="flex flex-col items-center justify-between gap-4 border-b border-slate-200 bg-slate-50 px-4 py-3 sm:flex-row">
+//         <PreviewToolbar title={title} />
+
+//         <ViewPortControl
+//           widthMode={widthMode}
+//           setWidthMode={setWidthMode}
+//         />
+//       </div>
+
+//       <div className="flex justify-center overflow-x-auto bg-slate-100 p-2 sm:p-4">
+//         <motion.div
+//           animate={{ width: viewportWidth[widthMode] }}
+//           transition={{
+//             type: "spring",
+//             stiffness: 300,
+//             damping: 25,
+//           }}
+//           className="shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl"
+//         >
+//           <PreviewFrame title={title}>
+//             {children}
+//           </PreviewFrame>
+//         </motion.div>
+//       </div>
+//     </div>
+//   );
+// }
+
+// import React, { useState } from "react";
+// import { motion } from "framer-motion";
+// import PreviewFrame from "./PreviewFrame";
+// import PreviewToolbar from "./PreviewToolbar";
+// import ViewPortControl from "./ViewPortControl";
+
+// export default function ComponentsPreviewSandbox({ children, title }) {
+//   const [widthMode, setWidthMode] = useState("full");
+
+//   const viewportWidth = {
+//     full: "100%",
+//     md: "768px",
+//     sm: "384px",
+//   };
+
+//   return (
+//     <div className="mb-10 overflow-hidden rounded-2xl border border-[#1A1A1A]/14 bg-[#F3F1ED] shadow-[0_2px_14px_rgba(26,26,26,0.04)]">
+//       {/* Sandbox Top Control Bar */}
+//       <div className="flex flex-col items-center justify-between gap-3 border-b border-[#1A1A1A]/10 bg-[#F3F1ED] px-4 py-3 sm:flex-row">
+//         <PreviewToolbar title={title} />
+//         <ViewPortControl widthMode={widthMode} setWidthMode={setWidthMode} />
+//       </div>
+
+//       {/* Isolated Iframe Viewport Stage */}
+//       <div className="flex justify-center overflow-x-auto bg-[#D5D1C9] p-3 sm:p-5">
+//         <motion.div
+//           animate={{ width: viewportWidth[widthMode] }}
+//           transition={{
+//             type: "spring",
+//             stiffness: 300,
+//             damping: 26,
+//           }}
+//           className="shrink-0 overflow-hidden rounded-xl border border-[#1A1A1A]/15 bg-white shadow-lg">
+//           <PreviewFrame title={title}>{children}</PreviewFrame>
+//         </motion.div>
+//       </div>
+//     </div>
+//   );
+// }
 
 
-import { useState } from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
-
 import PreviewFrame from "./PreviewFrame";
 import PreviewToolbar from "./PreviewToolbar";
 import ViewPortControl from "./ViewPortControl";
 
-export default function ComponentsPreviewSandbox({
-  children,
-  title,
-}) {
+export default function ComponentsPreviewSandbox({ children, title }) {
   const [widthMode, setWidthMode] = useState("full");
+  const [replayKey, setReplayKey] = useState(0);
 
   const viewportWidth = {
     full: "100%",
     md: "768px",
-    sm: "384px",
+    sm: "390px",
   };
 
   return (
-    <div className="mb-12 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-      <div className="flex flex-col items-center justify-between gap-4 border-b border-slate-200 bg-slate-50 px-4 py-3 sm:flex-row">
-        <PreviewToolbar title={title} />
-
-        <ViewPortControl
-          widthMode={widthMode}
-          setWidthMode={setWidthMode}
+    <div className="mb-10 overflow-hidden rounded-2xl border border-[#1A1A1A]/14 bg-[#F3F1ED] shadow-[0_2px_14px_rgba(26,26,26,0.04)]">
+      <div className="flex flex-col items-center justify-between gap-3 border-b border-[#1A1A1A]/10 bg-[#F3F1ED] px-4 py-3 sm:flex-row">
+        <PreviewToolbar
+          title={title}
+          onReplay={() => setReplayKey((k) => k + 1)}
         />
+        <ViewPortControl widthMode={widthMode} setWidthMode={setWidthMode} />
       </div>
 
-      <div className="flex justify-center overflow-x-auto bg-slate-100 p-2 sm:p-4">
+      <div className="flex justify-center overflow-x-auto bg-[#D5D1C9] p-3 sm:p-5">
         <motion.div
           animate={{ width: viewportWidth[widthMode] }}
           transition={{
             type: "spring",
             stiffness: 300,
-            damping: 25,
+            damping: 26,
           }}
-          className="shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl"
+          className="shrink-0 overflow-hidden rounded-xl border border-[#1A1A1A]/15 bg-white shadow-lg"
         >
-          <PreviewFrame title={title}>
+          <PreviewFrame key={replayKey} title={title}>
             {children}
           </PreviewFrame>
         </motion.div>
