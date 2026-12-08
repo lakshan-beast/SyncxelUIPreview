@@ -1,841 +1,421 @@
-// import React, { useState } from "react";
-// import { Link } from "react-router-dom";
-
-// // import framer-motions
-// import { motion, AnimatePresence } from "framer-motion";
-
-// // import react-icons
-// import { HiShoppingBag } from "react-icons/hi2";
-// import { FaBarsStaggered } from "react-icons/fa6";
-// import { IoClose } from "react-icons/io5";
-// import { SiCodechef } from "react-icons/si";
-// import { IoMdRestaurant } from "react-icons/io";
-// import { IoIosRestaurant } from "react-icons/io";
-// import { TbTruckDelivery } from "react-icons/tb";
-// // < />
-// // < />
-
-// export default function NavbarDesign05() {
-//   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-//   const closeMenu = () => setMobileMenuOpen(false);
-
-//   const navLinks = [
-//     { label: "Menu", href: "#menu" },
-//     { label: "Chefs", href: "#chefs" },
-//     { label: "Locations", href: "#locations" },
-//     { label: "Reviews", href: "#reviews" },
-//   ];
-
-//   return (
-//     <motion.header
-//       initial={{ y: -50, opacity: 0 }}
-//       animate={{ y: 0, opacity: 1 }}
-//       transition={{ duration: 0.5, ease: "easeOut" }}
-//       className="fixed top-0 left-0 right-0 px-4 lg:px-8 pt-4 z-50 font-baloo">
-//       {/* Floating island navbar container */}
-//       <nav className="w-full max-w-7xl mx-auto bg-slate-950/85 backdrop-blur-xl border border-amber-500/20 rounded-2xl md:rounded-full shadow-2xl shadow-amber-950/30 px-5 py-3 text-white">
-//         <div className="flex items-center justify-between">
-//           {/* 1. brand & kitchen live status */}
-//           <Link
-//             to="/"
-//             className="flex items-center space-x-3 cursor-pointer group">
-//             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-500 p-0.5 flex items-center justify-center shadow-lg shadow-amber-500/20">
-//               <div className="w-full h-full bg-slate-950 rounded-[11px] flex items-center justify-center">
-//                 <span className="text-amber-400">
-//                   <SiCodechef className="w-6 h-6" />
-//                 </span>
-//               </div>
-//             </div>
-
-//             <div className="hidden md:flex flex-col">
-//               <div className="flex items-center space-x-1">
-//                 <span className="text-xl font-bold font-bricolage tracking-wide text-white">
-//                   Flavor<span className="text-amber-400">Craft</span>
-//                 </span>
-//                 <span className="hidden md:block text-[9px] font-bricolage px-0.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase">
-//                   Gourmet
-//                 </span>
-//               </div>
-
-//               <p className="hidden text-[10px] text-emerald-400 md:flex items-center space-x-1.5 mt-0.5">
-//                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-//                 <span>Kitchen Open • 12m Delivery</span>
-//               </p>
-//             </div>
-//           </Link>
-
-//           {/* 2. Desktop navigation Links */}
-//           <div className="hidden lg:flex items-center space-x-1 bg-slate-900/60 px-4 py-1.5 rounded-full border border-slate-800 text-sm text-slate-300 font-medium">
-//             {navLinks?.map((link, index) => (
-//               <a
-//                 key={index}
-//                 href={link.href}
-//                 className="px-4 py-1.5 hover:text-amber-400 hover:bg-slate-800/60 rounded-full transition-all">
-//                 {link.label}
-//               </a>
-//             ))}
-//           </div>
-
-//           {/* 3. Right side cart & Pop CTA button */}
-//           <div className="hidden lg:flex items-center space-x-4">
-//             {/* cart icons with badge */}
-//             <button className="relative p-2.5 rounded-xl bg-slate-900/80 border-2 border-slate-800 text-slate-300 hover:text-amber-500 hover:border-amber-500/30 transition-all cursor-pointer">
-//               <HiShoppingBag className="w-5 h-5" />
-//               <span className="absolute -top-2.5 -right-1.5 w-5 h-5 rounded-full bg-amber-500 text-slate-950 font-bold text-[10px] flex items-center justify-center shadow-md">
-//                 3
-//               </span>
-//             </button>
-
-//             {/* pop color order online button */}
-//             <motion.button
-//               whileHover={{ scale: 1.1, rotate: [-1.5, 1.5, -1.5, 0] }}
-//               whileTap={{ scale: 0.9 }}
-//               transition={{ type: "spring", stiffness: 500, damping: 10 }}
-//               className="px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-bold text-sm rounded-xl hover:from-amber-400 hover:to-orange-400 shadow-lg shadow-amber-500/25 transition-all cursor-pointer flex justify-center items-center gap-2 ">
-//               <TbTruckDelivery className="w-5 h-5 text-slate-700 " />
-//               Order Online
-//             </motion.button>
-//           </div>
-
-//           {/* Mobile Menu Toggle */}
-//           <div className="lg:hidden flex items-center space-x-3">
-//             <button className="relative p-2 rounded-lg bg-slate-900 text-slate-300">
-//               <HiShoppingBag className="w-5 h-5" />
-//               <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-amber-500 text-slate-950 text-[9px] flex items-center justify-center">
-//                 3
-//               </span>
-//             </button>
-//             <button
-//               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-//               className="text-slate-300 hover:text-white p-2 focus:outline-none">
-//               {mobileMenuOpen ? (
-//                 <IoMdRestaurant className="w-7 h-7 text-amber-400" />
-//               ) : (
-//                 <IoIosRestaurant className="w-9 h-9 -rotate-90" />
-//               )}
-//             </button>
-//           </div>
-//         </div>
-
-//         {/* Mobile menu dropdown (Safe mapped) */}
-//         <AnimatePresence>
-//           {mobileMenuOpen && (
-//             <motion.div
-//               initial={{ opacity: 0, height: 0, y: 15 }}
-//               animate={{ opacity: 1, height: "auto", y: 0 }}
-//               exit={{ opacity: 0, height: 0, y: -15 }}
-//               transition={{ duration: 0.3 }}
-//               className="mt-3 pt-3 pb-4 border-t border-slate-800 flex flex-col space-y-2 lg:hidden text-center font-medium">
-//               {navLinks?.map((link, index) => (
-//                 <a
-//                   key={index}
-//                   href={link.href}
-//                   onClick={closeMenu}
-//                   className="text-slate-300 hover:text-amber-400 py-2 rounded-lg hover:bg-slate-900 hover:border-l-4 hover:border-l-amber-400 hover:rounded-r-none transition-all duration-100">
-//                   {link.label}
-//                 </a>
-//               ))}
-
-//               <div className="pt-2 pb-2 border-b border-b-slate-100/20">
-//                 <button
-//                   className="w-full py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-bold rounded-xl shadow-md flex justify-center items-center gap-2"
-//                   onClick={closeMenu}>
-//                   <TbTruckDelivery className="w-5 h-5 text-slate-600 " />
-//                   Order Online
-//                 </button>
-//               </div>
-
-//               <p className="text-[10px] text-emerald-400 flex lg:hidden items-center space-x-1.5 pt-3.5 text-center mx-auto ">
-//                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-//                 <span>Kitchen Open • 12m Delivery</span>
-//               </p>
-//             </motion.div>
-//           )}
-//         </AnimatePresence>
-//       </nav>
-//     </motion.header>
-//   );
-// }
-
-// import React, { useState } from "react";
-// import { Link } from "react-router-dom";
-// import { motion, AnimatePresence } from "framer-motion";
-
-// // Icons
-// import { HiShoppingBag } from "react-icons/hi2";
-// import { FaBarsStaggered } from "react-icons/fa6";
-// import { SiCodechef } from "react-icons/si";
-// import { IoClose } from "react-icons/io5";
-// import { TbTruckDelivery } from "react-icons/tb";
-
-// export default function NavbarDesign05() {
-//   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-//   const closeMenu = () => setMobileMenuOpen(false);
-
-//   const navLinks = [
-//     { label: "Menu", href: "#menu" },
-//     { label: "Chefs", href: "#chefs" },
-//     { label: "Locations", href: "#locations" },
-//     { label: "Reviews", href: "#reviews" },
-//   ];
-
-//   return (
-//     <motion.header
-//       initial={{ y: -40, opacity: 0 }}
-//       animate={{ y: 0, opacity: 1 }}
-//       transition={{ duration: 0.5, ease: "easeOut" }}
-//       className="fixed top-0 left-0 right-0 px-4 sm:px-8 lg:px-12 pt-4 z-50 font-baloo">
-//       {/* Soft Ambient Backlight Glow */}
-//       <div className="absolute inset-x-20 top-3 h-12 bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-amber-500/20 blur-2xl -z-10 rounded-full"></div>
-
-//       {/* Clean Floating Island Navbar */}
-//       <nav className="w-full max-w-7xl mx-auto bg-slate-950/85 backdrop-blur-2xl border border-amber-500/20 rounded-2xl md:rounded-full shadow-2xl shadow-amber-950/40 px-6 py-3 text-white">
-//         <div className="flex items-center justify-between">
-//           {/* 1. Brand & Clean Status */}
-//           <Link
-//             to="/"
-//             className="flex items-center space-x-3 cursor-pointer group">
-//             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-500 p-[1.5px] flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
-//               <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
-//                 <SiCodechef className="w-5 h-5 text-amber-400" />
-//               </div>
-//             </div>
-
-//             <div className="flex flex-col">
-//               <span className="text-xl font-bold font-bricolage tracking-wide text-white">
-//                 Flavor<span className="text-amber-400">Craft</span>
-//               </span>
-//               <div className="flex items-center space-x-1.5 -mt-0.5">
-//                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-//                 <span className="text-[10px] font-mono text-emerald-400">
-//                   Open • 12m Delivery
-//                 </span>
-//               </div>
-//             </div>
-//           </Link>
-
-//           {/* 2. Clean Center Navigation Links */}
-//           <div className="hidden lg:flex items-center space-x-1 bg-slate-900/60 px-3 py-1 rounded-full border border-slate-800 text-sm text-slate-300 font-medium">
-//             {navLinks?.map((link, index) => (
-//               <a
-//                 key={index}
-//                 href={link.href}
-//                 className="px-4 py-1.5 hover:text-amber-400 hover:bg-slate-800/80 rounded-full transition-all">
-//                 {link.label}
-//               </a>
-//             ))}
-//           </div>
-
-//           {/* 3. Right Side Actions (Cart & CTA) */}
-//           <div className="hidden lg:flex items-center space-x-3">
-//             {/* Cart Icon */}
-//             <button className="relative p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-amber-400 hover:border-amber-500/40 transition-all cursor-pointer">
-//               <HiShoppingBag className="w-5 h-5" />
-//               <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-amber-500 text-slate-950 font-bold text-[10px] flex items-center justify-center shadow-md">
-//                 3
-//               </span>
-//             </button>
-
-//             {/* Clean Order Button */}
-//             <motion.button
-//               whileHover={{ scale: 1.03 }}
-//               whileTap={{ scale: 0.97 }}
-//               className="px-5 py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-bold text-sm rounded-xl hover:from-amber-400 hover:to-orange-400 shadow-lg shadow-amber-500/20 transition-all cursor-pointer flex items-center gap-2">
-//               <TbTruckDelivery className="w-4 h-4 text-slate-950" />
-//               <span>Order Online</span>
-//             </motion.button>
-//           </div>
-
-//           {/* Mobile Menu Toggle */}
-//           <div className="lg:hidden flex items-center space-x-3">
-//             <button className="relative p-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-800">
-//               <HiShoppingBag className="w-5 h-5" />
-//               <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-amber-500 text-slate-950 text-[9px] font-bold flex items-center justify-center">
-//                 3
-//               </span>
-//             </button>
-//             <button
-//               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-//               className="text-slate-300 hover:text-white p-2 rounded-xl bg-slate-900 border border-slate-800 focus:outline-none">
-//               {mobileMenuOpen ? (
-//                 <IoClose className="w-6 h-6 text-amber-400" />
-//               ) : (
-//                 <FaBarsStaggered className="w-5 h-5 text-amber-400" />
-//               )}
-//             </button>
-//           </div>
-//         </div>
-
-//         {/* Mobile Dropdown Menu */}
-//         <AnimatePresence>
-//           {mobileMenuOpen && (
-//             <motion.div
-//               initial={{ opacity: 0, height: 0, y: 15 }}
-//               animate={{ opacity: 1, height: "auto", y: 0 }}
-//               exit={{ opacity: 0, height: 0, y: -15 }}
-//               transition={{ duration: 0.3 }}
-//               className="mt-3 pt-3 pb-4 border-t border-slate-800 flex flex-col space-y-2 lg:hidden text-center font-medium">
-//               {navLinks?.map((link, index) => (
-//                 <a
-//                   key={index}
-//                   href={link.href}
-//                   onClick={closeMenu}
-//                   className="text-slate-300 hover:text-amber-400 py-2 rounded-xl hover:bg-slate-900 transition-all">
-//                   {link.label}
-//                 </a>
-//               ))}
-
-//               <div className="pt-2">
-//                 <button
-//                   onClick={closeMenu}
-//                   className="w-full py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-bold rounded-xl shadow-md flex justify-center items-center gap-2">
-//                   <TbTruckDelivery className="w-5 h-5 text-slate-950" />
-//                   Order Online
-//                 </button>
-//               </div>
-
-//               <div className="flex items-center justify-center space-x-1.5 pt-2">
-//                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-//                 <span className="text-[10px] font-mono text-emerald-400">
-//                   Kitchen Open • 12m Delivery
-//                 </span>
-//               </div>
-//             </motion.div>
-//           )}
-//         </AnimatePresence>
-//       </nav>
-//     </motion.header>
-//   );
-// }
-
-// import React, { useState, useEffect } from "react";
-// import { Link } from "react-router-dom";
-
-// // import framer-motion
-// import { motion, AnimatePresence } from "framer-motion";
-
-// // import react-icons
-// import { HiShoppingBag } from "react-icons/hi2";
-// import { SiCodechef } from "react-icons/si";
-// import { TbTruckDelivery } from "react-icons/tb";
-
-// export default function NavbarDesign05() {
-//   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-//   const closeMenu = () => setMobileMenuOpen(false);
-
-//   const navLinks = [
-//     { label: "Menu", href: "#menu", sub: "01" },
-//     { label: "Chefs", href: "#chefs", sub: "02" },
-//     { label: "Locations", href: "#locations", sub: "03" },
-//     { label: "Reviews", href: "#reviews", sub: "04" },
-//   ];
-
-//   // Prevent body scroll when immersive full-screen modal is open
-//   useEffect(() => {
-//     document.body.style.overflow = mobileMenuOpen ? "hidden" : "unset";
-//   }, [mobileMenuOpen]);
-
-//   return (
-//     <>
-//       <motion.header
-//         initial={{ y: -50, opacity: 0 }}
-//         animate={{ y: 0, opacity: 1 }}
-//         transition={{ duration: 0.5, ease: "easeOut" }}
-//         className="fixed top-0 left-0 right-0 px-4 lg:px-8 pt-4 z-50 font-baloo">
-//         {/* Floating island navbar container */}
-//         <nav className="w-full max-w-7xl mx-auto bg-slate-950/85 backdrop-blur-xl border border-amber-500/20 rounded-2xl md:rounded-full shadow-2xl shadow-amber-950/30 px-5 py-3 text-white">
-//           <div className="flex items-center justify-between">
-//             {/* 1. Brand & Kitchen Live Status */}
-//             <Link
-//               to="/"
-//               className="flex items-center space-x-3 cursor-pointer group">
-//               <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-500 p-0.5 flex items-center justify-center shadow-lg shadow-amber-500/20">
-//                 <div className="w-full h-full bg-slate-950 rounded-[11px] flex items-center justify-center">
-//                   <span className="text-amber-400">
-//                     <SiCodechef className="w-6 h-6" />
-//                   </span>
-//                 </div>
-//               </div>
-
-//               <div className="hidden md:flex flex-col">
-//                 <div className="flex items-center space-x-1.5">
-//                   <span className="text-xl font-bold font-bricolage tracking-wide text-white">
-//                     Flavor<span className="text-amber-400">Craft</span>
-//                   </span>
-//                   <span className="hidden md:block text-[9px] font-bricolage px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase tracking-widest">
-//                     Gourmet
-//                   </span>
-//                 </div>
-
-//                 <p className="hidden text-[10px] text-emerald-400 md:flex items-center space-x-1.5 mt-0.5">
-//                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-//                   <span>Kitchen Open • 12m Delivery</span>
-//                 </p>
-//               </div>
-//             </Link>
-
-//             {/* 2. Desktop Navigation Links */}
-//             <div className="hidden lg:flex items-center space-x-1 bg-slate-900/60 px-4 py-1.5 rounded-full border border-slate-800 text-sm text-slate-300 font-medium">
-//               {navLinks?.map((link, index) => (
-//                 <a
-//                   key={index}
-//                   href={link.href}
-//                   className="px-4 py-1.5 hover:text-amber-400 hover:bg-slate-800/60 rounded-full transition-all">
-//                   {link.label}
-//                 </a>
-//               ))}
-//             </div>
-
-//             {/* 3. Right Side Cart & Pop CTA Button */}
-//             <div className="hidden lg:flex items-center space-x-4">
-//               {/* Cart icon with badge */}
-//               <button className="relative p-2.5 rounded-xl bg-slate-900/80 border-2 border-slate-800 text-slate-300 hover:text-amber-500 hover:border-amber-500/30 transition-all cursor-pointer">
-//                 <HiShoppingBag className="w-5 h-5" />
-//                 <span className="absolute -top-2.5 -right-1.5 w-5 h-5 rounded-full bg-amber-500 text-slate-950 font-bold text-[10px] flex items-center justify-center shadow-md">
-//                   3
-//                 </span>
-//               </button>
-
-//               {/* Pop color order online button */}
-//               <motion.button
-//                 whileHover={{ scale: 1.05, rotate: [-1, 1, -1, 0] }}
-//                 whileTap={{ scale: 0.95 }}
-//                 transition={{ type: "spring", stiffness: 500, damping: 10 }}
-//                 className="px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-bold text-sm rounded-xl hover:from-amber-400 hover:to-orange-400 shadow-lg shadow-amber-500/25 transition-all cursor-pointer flex justify-center items-center gap-2">
-//                 <TbTruckDelivery className="w-5 h-5 text-slate-900" />
-//                 Order Online
-//               </motion.button>
-//             </div>
-
-//             {/* Mobile Actions: Cart & Custom Cloche Toggle Button */}
-//             <div className="lg:hidden flex items-center space-x-3">
-//               <button className="relative p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300">
-//                 <HiShoppingBag className="w-5 h-5" />
-//                 <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-amber-500 text-slate-950 text-[9px] font-bold flex items-center justify-center">
-//                   3
-//                 </span>
-//               </button>
-
-//               {/* Custom Animated Gourmet Cloche to 'X' Toggle */}
-//               <button
-//                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-//                 aria-label="Toggle Navigation Modal"
-//                 className="relative w-11 h-11 flex items-center justify-center rounded-xl border border-amber-500/30 bg-slate-900 text-amber-300 focus:outline-none hover:border-amber-400 transition-colors shadow-lg">
-//                 <svg
-//                   className="w-5 h-5"
-//                   viewBox="0 0 24 24"
-//                   fill="none"
-//                   stroke="currentColor"
-//                   strokeWidth="1.5"
-//                   strokeLinecap="round"
-//                   strokeLinejoin="round">
-//                   {/* Cloche Dome Arc */}
-//                   <motion.path
-//                     d="M4 17C4 12.5817 7.58172 9 12 9C16.4183 9 20 12.5817 20 17H4Z"
-//                     animate={
-//                       mobileMenuOpen
-//                         ? { scale: 0.8, opacity: 0, y: -4 }
-//                         : { scale: 1, opacity: 1, y: 0 }
-//                     }
-//                     transition={{ duration: 0.3 }}
-//                   />
-
-//                   {/* Cloche Handle / Knob */}
-//                   <motion.path
-//                     d="M12 5V9"
-//                     animate={
-//                       mobileMenuOpen
-//                         ? { scale: 0, opacity: 0 }
-//                         : { scale: 1, opacity: 1 }
-//                     }
-//                     transition={{ duration: 0.2 }}
-//                   />
-
-//                   {/* Base Plate Line */}
-//                   <motion.path
-//                     d="M2 20H22"
-//                     animate={
-//                       mobileMenuOpen
-//                         ? { scaleX: 0.7, opacity: 0, y: 4 }
-//                         : { scaleX: 1, opacity: 1, y: 0 }
-//                     }
-//                     transition={{ duration: 0.3 }}
-//                   />
-
-//                   {/* Left X Stroke */}
-//                   <motion.path
-//                     d="M7 7L17 17"
-//                     initial={false}
-//                     animate={
-//                       mobileMenuOpen
-//                         ? { pathLength: 1, opacity: 1, rotate: 0 }
-//                         : { pathLength: 0, opacity: 0 }
-//                     }
-//                     transition={{ duration: 0.3, delay: 0.1 }}
-//                   />
-
-//                   {/* Right X Stroke */}
-//                   <motion.path
-//                     d="M17 7L7 17"
-//                     initial={false}
-//                     animate={
-//                       mobileMenuOpen
-//                         ? { pathLength: 1, opacity: 1, rotate: 0 }
-//                         : { pathLength: 0, opacity: 0 }
-//                     }
-//                     transition={{ duration: 0.3, delay: 0.15 }}
-//                   />
-//                 </svg>
-//               </button>
-//             </div>
-//           </div>
-//         </nav>
-//       </motion.header>
-
-//       {/* Immersive Full-Screen Cinematic Modal */}
-//       <AnimatePresence>
-//         {mobileMenuOpen && (
-//           <motion.div
-//             initial={{ opacity: 0, clipPath: "circle(0% at 90% 8%)" }}
-//             animate={{ opacity: 1, clipPath: "circle(150% at 90% 8%)" }}
-//             exit={{ opacity: 0, clipPath: "circle(0% at 90% 8%)" }}
-//             transition={{ duration: 0.6, ease: [0.77, 0, 0.175, 1] }}
-//             className="fixed inset-0 z-40 bg-[#090a0f] flex flex-col justify-between px-6 sm:px-12 py-24 overflow-y-auto lg:hidden text-white font-baloo">
-//             {/* Ambient Glow Accent */}
-//             <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] h-[450px] bg-amber-500/10 rounded-full blur-[120px] pointer-events-none" />
-
-//             {/* Modal Header Index */}
-//             <div className="flex items-center justify-between border-b border-slate-800 pb-4 max-w-md mx-auto w-full">
-//               <span className="text-[10px] tracking-[0.3em] text-amber-400 uppercase font-bricolage">
-//                 Menu Directory
-//               </span>
-//               <span className="text-[10px] tracking-[0.3em] text-slate-400 uppercase font-bricolage">
-//                 [ FlavorCraft Atelier ]
-//               </span>
-//             </div>
-
-//             {/* Navigation Links in Modal */}
-//             <div className="max-w-md mx-auto w-full flex flex-col space-y-6 my-auto py-8">
-//               {navLinks?.map((link, index) => (
-//                 <motion.a
-//                   key={index}
-//                   href={link.href}
-//                   onClick={closeMenu}
-//                   initial={{ opacity: 0, y: 20 }}
-//                   animate={{ opacity: 1, y: 0 }}
-//                   transition={{ delay: index * 0.08 + 0.15, duration: 0.4 }}
-//                   className="group flex items-baseline gap-4 focus:outline-none">
-//                   <span className="text-xs font-mono text-amber-400/60 tracking-widest">
-//                     {link.sub}
-//                   </span>
-//                   <span className="font-bricolage text-3xl sm:text-4xl font-bold text-slate-200 group-hover:text-amber-400 group-hover:translate-x-3 transition-all duration-300">
-//                     {link.label}
-//                   </span>
-//                 </motion.a>
-//               ))}
-
-//               {/* Modal Order Online CTA Button */}
-//               <motion.div
-//                 initial={{ opacity: 0, y: 20 }}
-//                 animate={{ opacity: 1, y: 0 }}
-//                 transition={{ delay: 0.4, duration: 0.4 }}
-//                 className="pt-6">
-//                 <button
-//                   onClick={closeMenu}
-//                   className="w-full py-4 bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-bold font-bricolage text-sm uppercase tracking-wider rounded-2xl shadow-xl shadow-amber-500/20 flex justify-center items-center gap-2 cursor-pointer hover:from-amber-400 hover:to-orange-400 transition-all">
-//                   <TbTruckDelivery className="w-5 h-5 text-slate-900" />
-//                   Order Online (Cart: 3 Items)
-//                 </button>
-//               </motion.div>
-//             </div>
-
-//             {/* Modal Footer Status */}
-//             <div className="max-w-md mx-auto w-full flex flex-col items-center justify-center border-t border-slate-800 pt-6 text-center">
-//               <p className="text-xs text-emerald-400 flex items-center space-x-2">
-//                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-//                 <span>Kitchen Open • 12m Delivery Guaranteed</span>
-//               </p>
-//               <p className="text-[10px] tracking-[0.2em] text-slate-500 uppercase mt-3">
-//                 FlavorCraft Gourmet © 2026
-//               </p>
-//             </div>
-//           </motion.div>
-//         )}
-//       </AnimatePresence>
-//     </>
-//   );
-// }
-
+/**
+ * ============================================================================
+ * Syncxel Studio — Modern Navbar Component Pack (Design 05: Creative Studio)
+ * ============================================================================
+ * Dependencies : react, framer-motion, react-icons
+ * Install      : npm install framer-motion react-icons
+ * Features     :
+ *   - Awwwards-inspired Floating Dynamic Island dock with scroll morphing
+ *   - Interactive Live Studio Availability & Sprint Status popover
+ *   - Shared-layout kinetic hover pill & project counter badge
+ *   - Full-featured mobile & quick-index drawer with working [ESC] key close
+ *   - Zero router lock-in (works in Next.js, Vite, Remix), iframe-safe & 5px scroll
+ * ============================================================================
+ */
 
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-
-// import framer-motion
 import { motion, AnimatePresence } from "framer-motion";
+import {
+  FiArrowUpRight,
+  FiCalendar,
+  FiClock,
+  FiLayers,
+  FiPlus,
+  FiX,
+} from "react-icons/fi";
 
-// import react-icons
-import { HiShoppingBag } from "react-icons/hi2";
-import { SiCodechef } from "react-icons/si";
-import { TbTruckDelivery } from "react-icons/tb";
+// ============================================================================
+// [1] CONFIGURATION & DATA — Customize studio info, availability & links
+// ============================================================================
 
-export default function NavbarDesign05() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const closeMenu = () => setMobileMenuOpen(false);
+const STUDIO_CONFIG = {
+  name: "KINETIC",
+  suffix: "STUDIO",
+  logoHref: "#top",
+  availabilityBadge: "2 Slots Open",
+  statusHeading: "Booking Q1 / Q2 Sprints",
+  statusDescription:
+    "Taking on select brand identity, WebGL, and React product engineering partnerships.",
+  locationTime: "Colombo / London • GMT+5:30",
+  ctaLabel: "Start a Project",
+  ctaHref: "#start-project",
+  email: "hello@kineticstudio.design",
+};
 
-  const navLinks = [
-    { label: "Menu", href: "#menu", code: "// 01" },
-    { label: "Chefs", href: "#chefs", code: "// 02" },
-    { label: "Locations", href: "#locations", code: "// 03" },
-    { label: "Reviews", href: "#reviews", code: "// 04" },
-  ];
+const NAV_ITEMS = [
+  { label: "Work", href: "#work", count: "14", index: "01" },
+  { label: "Services", href: "#services", count: null, index: "02" },
+  { label: "About", href: "#about", count: null, index: "03" },
+  { label: "Lab", href: "#lab", count: "New", index: "04" },
+];
 
-  // Prevent body scroll when drawer is open
+const FEATURED_RELEASES = [
+  {
+    title: "Vesper Fragrance",
+    category: "E-Commerce & 3D",
+    year: "2026",
+    href: "#vesper",
+  },
+  {
+    title: "Monolith OS",
+    category: "Design System",
+    year: "2026",
+    href: "#monolith",
+  },
+];
+
+// ============================================================================
+// [2] COMPONENT LOGIC
+// ============================================================================
+
+export default function CreativeStudioNavbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [hoveredIdx, setHoveredIdx] = useState(null);
+  const [statusOpen, setStatusOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
+  // [EFFECT]: Condense floating island dock on scroll
   useEffect(() => {
-    document.body.style.overflow = mobileMenuOpen ? 'hidden' : 'unset';
-  }, [mobileMenuOpen]);
+    const handleScroll = () => setScrolled(window.scrollY > 28);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // [EFFECT]: Lock body scroll when drawer is open + clean up on unmount
+  useEffect(() => {
+    document.body.style.overflow = drawerOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [drawerOpen]);
+
+  // [EFFECT]: Close drawer or status popover when pressing Escape
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setDrawerOpen(false);
+        setStatusOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  // [HANDLER]: Iframe-safe anchor click handler (prevents recursive iframe reload)
+  const handleAnchorClick = (e, href) => {
+    if (href.startsWith("#")) {
+      e.preventDefault();
+      setDrawerOpen(false);
+      setStatusOpen(false);
+
+      if (href === "#top") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      const target = document.querySelector(href);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    } else {
+      setDrawerOpen(false);
+      setStatusOpen(false);
+    }
+  };
 
   return (
     <>
+      {/* Scoped 5px Slim Scrollbar */}
+      <style>{`
+        .syncxel-studio-scroll::-webkit-scrollbar {
+          width: 5px;
+          height: 5px;
+        }
+        .syncxel-studio-scroll::-webkit-scrollbar-track {
+          background: #FFFFFF;
+        }
+        .syncxel-studio-scroll::-webkit-scrollbar-thumb {
+          background: #0A0A0A;
+          border-radius: 9999px;
+        }
+      `}</style>
+
+      {/* ==================== FLOATING DYNAMIC ISLAND HEADER ==================== */}
       <motion.header
-        initial={{ y: -40, opacity: 0 }}
+        initial={{ y: -32, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-        className="fixed top-0 left-0 right-0 px-4 lg:px-8 pt-4 z-50 font-baloo"
-      >
-        {/* Neo-Brutalist Floating Cyber Glass Container */}
-        <nav className="w-full max-w-7xl mx-auto bg-[#050508]/90 backdrop-blur-2xl border-2 border-amber-500/40 rounded-2xl shadow-[0_0_35px_rgba(245,158,11,0.12)] px-6 py-3.5 text-white">
-          <div className="flex items-center justify-between">
-            
-            {/* 1. Brand & Cyber Status */}
-            <Link
-              to="/"
-              className="flex items-center space-x-3.5 cursor-pointer group"
-            >
-              <div className="w-10 h-10 rounded-lg bg-amber-500 p-0.5 flex items-center justify-center shadow-[0_0_15px_rgba(245,158,11,0.4)] group-hover:rotate-6 transition-transform duration-300">
-                <div className="w-full h-full bg-[#050508] rounded-[6px] flex items-center justify-center">
-                  <span className="text-amber-400">
-                    <SiCodechef className="w-5 h-5" />
-                  </span>
-                </div>
-              </div>
-
-              <div className="hidden md:flex flex-col">
-                <div className="flex items-center space-x-2">
-                  <span className="text-xl font-bold font-bricolage tracking-wider text-white">
-                    Flavor<span className="text-amber-400">Craft</span>
-                  </span>
-                  <span className="text-[8px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 uppercase tracking-widest">
-                    SYS.v2
-                  </span>
-                </div>
-
-                <p className="hidden text-[10px] font-mono text-emerald-400 md:flex items-center space-x-1.5 mt-0.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                  <span>ONLINE • 12M DELIVERY</span>
-                </p>
-              </div>
-            </Link>
-
-            {/* 2. Desktop Navigation Cyber Pill */}
-            <div className="hidden lg:flex items-center space-x-1 bg-[#0a0a0f] px-5 py-1.5 rounded-xl border border-amber-500/20 text-sm text-slate-300 font-medium">
-              {navLinks?.map((link, index) => (
-                <a
-                  key={index}
-                  href={link.href}
-                  className="px-4 py-1.5 hover:text-amber-400 hover:bg-amber-500/10 rounded-lg transition-all flex items-center gap-2"
-                >
-                  <span className="text-[10px] font-mono text-amber-500/60">{link.code}</span>
-                  <span>{link.label}</span>
-                </a>
-              ))}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        className={`fixed top-0 left-0 w-full z-50 px-3 sm:px-6 transition-all duration-300 select-none ${
+          scrolled ? "pt-3" : "pt-5"
+        }`}>
+        <nav
+          aria-label="Primary Studio Navigation"
+          className={`mx-auto transition-all duration-500 bg-[#0B0B0D]/92 backdrop-blur-2xl border border-white/[0.12] text-zinc-100 shadow-[0_16px_40px_rgba(0,0,0,0.55)] flex items-center justify-between gap-3 ${
+            scrolled
+              ? "max-w-4xl rounded-full px-3.5 sm:px-3 py-2"
+              : "max-w-6xl rounded-2xl sm:rounded-full px-4 sm:px-6 py-3"
+          }`}>
+          {/* 1. Left: Kinetic Studio Monogram */}
+          <a
+            href={STUDIO_CONFIG.logoHref}
+            onClick={(e) => handleAnchorClick(e, STUDIO_CONFIG.logoHref)}
+            className="flex items-center gap-2.5 group rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-300 shrink-0">
+            <div className="w-8 h-8 rounded-full bg-lime-300 text-zinc-950 flex items-center justify-center font-bold group-hover:rotate-90 transition-transform duration-300">
+              <FiLayers className="w-4 h-4" aria-hidden="true" />
             </div>
-
-            {/* 3. Right Side Cart & Cyber Order Button */}
-            <div className="hidden lg:flex items-center space-x-4">
-              {/* Cart Button */}
-              <button className="relative p-2.5 rounded-xl bg-[#0a0a0f] border-2 border-amber-500/20 text-slate-300 hover:text-amber-400 hover:border-amber-500/50 transition-all cursor-pointer">
-                <HiShoppingBag className="w-5 h-5" />
-                <span className="absolute -top-2 -right-2 w-5 h-5 rounded-md bg-amber-500 text-slate-950 font-bold font-mono text-[10px] flex items-center justify-center shadow-md">
-                  3
-                </span>
-              </button>
-
-              {/* Order Online Cyber CTA */}
-              <motion.button
-                whileHover={{ scale: 1.04, boxShadow: "0 0 25px rgba(245,158,11,0.4)" }}
-                whileTap={{ scale: 0.96 }}
-                className="px-6 py-2.5 bg-amber-500 text-slate-950 font-bold font-bricolage text-sm rounded-xl hover:bg-amber-400 transition-all cursor-pointer flex justify-center items-center gap-2 border border-amber-300"
-              >
-                <TbTruckDelivery className="w-5 h-5 text-slate-900" />
-                Order Online
-              </motion.button>
+            <div className="flex items-baseline gap-1.5">
+              <span className="font-bold text-sm sm:text-base tracking-tight text-white">
+                {STUDIO_CONFIG.name}
+              </span>
+              <span className="text-[10px] font-mono tracking-widest text-zinc-400">
+                /{STUDIO_CONFIG.suffix}
+              </span>
             </div>
+          </a>
 
-            {/* Mobile Action Controls */}
-            <div className="lg:hidden flex items-center space-x-3">
-              <button className="relative p-2.5 rounded-xl bg-[#0a0a0f] border border-amber-500/30 text-slate-300">
-                <HiShoppingBag className="w-5 h-5" />
-                <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded bg-amber-500 text-slate-950 text-[9px] font-mono font-bold flex items-center justify-center">
-                  3
-                </span>
-              </button>
+          {/* 2. Center: Kinetic Pill Navigation (Desktop) */}
+          <div
+            className="hidden md:flex items-center bg-white/[0.04] p-1 rounded-full border border-white/[0.07] relative"
+            onMouseLeave={() => setHoveredIdx(null)}>
+            {NAV_ITEMS.map((item, idx) => (
+              <a
+                key={item.label}
+                href={item.href}
+                onMouseEnter={() => setHoveredIdx(idx)}
+                onFocus={() => setHoveredIdx(idx)}
+                onClick={(e) => handleAnchorClick(e, item.href)}
+                className="relative px-4 py-1.5 rounded-full text-xs font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5 z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-300">
+                {hoveredIdx === idx && (
+                  <motion.div
+                    layoutId="kinetic-studio-pill"
+                    className="absolute inset-0 bg-white/[0.11] rounded-full border border-white/10"
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                  />
+                )}
+                <span className="relative z-10">{item.label}</span>
+                {item.count && (
+                  <span
+                    className={`relative z-10 text-[9px] font-mono px-1.5 py-0.2 rounded-full ${
+                      item.count === "New"
+                        ? "bg-lime-300 text-zinc-950 font-bold"
+                        : "bg-white/10 text-zinc-300"
+                    }`}>
+                    {item.count}
+                  </span>
+                )}
+              </a>
+            ))}
+          </div>
 
-              {/* Custom Cyber HUD Crosshair to X Morph Toggle */}
+          {/* 3. Right: Availability Status Trigger, CTA & Drawer Button */}
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0 relative">
+            {/* Live Sprint Availability Pill */}
+            <div className="relative">
               <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                aria-label="Toggle Menu"
-                className="relative w-11 h-11 flex items-center justify-center rounded-xl border border-amber-500/40 bg-[#0a0a0f] text-amber-400 focus:outline-none hover:border-amber-400 transition-colors shadow-lg"
-              >
-                <svg
-                  className="w-5 h-5"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  {/* Cyber Reticle Square / Corners */}
-                  <motion.path
-                    d="M3 7V5C3 3.89543 3.89543 3 5 3H7"
-                    animate={mobileMenuOpen ? { scale: 0.5, opacity: 0 } : { scale: 1, opacity: 1 }}
-                    transition={{ duration: 0.2 }}
-                  />
-                  <motion.path
-                    d="M17 3H19C20.1046 3 21 3.89543 21 5V7"
-                    animate={mobileMenuOpen ? { scale: 0.5, opacity: 0 } : { scale: 1, opacity: 1 }}
-                    transition={{ duration: 0.2 }}
-                  />
-                  <motion.path
-                    d="M21 17V19C21 20.1046 20.1046 21 19 21H17"
-                    animate={mobileMenuOpen ? { scale: 0.5, opacity: 0 } : { scale: 1, opacity: 1 }}
-                    transition={{ duration: 0.2 }}
-                  />
-                  <motion.path
-                    d="M7 21H5C3.89543 21 3 20.1046 3 19V17"
-                    animate={mobileMenuOpen ? { scale: 0.5, opacity: 0 } : { scale: 1, opacity: 1 }}
-                    transition={{ duration: 0.2 }}
-                  />
-
-                  {/* Center Dot */}
-                  <motion.circle
-                    cx="12"
-                    cy="12"
-                    r="2"
-                    animate={mobileMenuOpen ? { scale: 0, opacity: 0 } : { scale: 1, opacity: 1 }}
-                    transition={{ duration: 0.2 }}
-                  />
-
-                  {/* Left X Stroke */}
-                  <motion.path
-                    d="M6 6L18 18"
-                    initial={false}
-                    animate={
-                      mobileMenuOpen
-                        ? { pathLength: 1, opacity: 1, rotate: 0 }
-                        : { pathLength: 0, opacity: 0 }
-                    }
-                    transition={{ duration: 0.3, delay: 0.1 }}
-                  />
-
-                  {/* Right X Stroke */}
-                  <motion.path
-                    d="M18 6L6 18"
-                    initial={false}
-                    animate={
-                      mobileMenuOpen
-                        ? { pathLength: 1, opacity: 1, rotate: 0 }
-                        : { pathLength: 0, opacity: 0 }
-                    }
-                    transition={{ duration: 0.3, delay: 0.15 }}
-                  />
-                </svg>
+                type="button"
+                onClick={() => setStatusOpen((prev) => !prev)}
+                aria-expanded={statusOpen}
+                aria-label="Toggle studio availability details"
+                className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-[11px] font-mono text-zinc-200 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-300">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-lime-300 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-lime-300" />
+                </span>
+                <span>{STUDIO_CONFIG.availabilityBadge}</span>
               </button>
+
+              {/* Availability Popover Card */}
+              <AnimatePresence>
+                {statusOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                    transition={{ duration: 0.18 }}
+                    className="absolute right-0 mt-3 w-72 rounded-2xl bg-[#111114] border border-white/15 p-4 shadow-2xl text-left z-50">
+                    <div className="flex items-center justify-between">
+                      <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-lime-300">
+                        <FiCalendar className="w-3 h-3" />
+                        <span>Sprint Availability</span>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setStatusOpen(false)}
+                        className="text-zinc-400 hover:text-white p-0.5 cursor-pointer">
+                        <FiX className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+
+                    <h4 className="text-sm font-bold text-white mt-2">
+                      {STUDIO_CONFIG.statusHeading}
+                    </h4>
+                    <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
+                      {STUDIO_CONFIG.statusDescription}
+                    </p>
+
+                    <div className="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-zinc-400">
+                      <span className="flex items-center gap-1">
+                        <FiClock className="w-3 h-3 text-lime-300" />
+                        {STUDIO_CONFIG.locationTime}
+                      </span>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
+
+            {/* Primary CTA Button */}
+            <a
+              href={STUDIO_CONFIG.ctaHref}
+              onClick={(e) => handleAnchorClick(e, STUDIO_CONFIG.ctaHref)}
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-lime-300 hover:bg-lime-200 text-zinc-950 font-semibold text-xs transition-all shadow-[0_0_20px_rgba(190,242,100,0.2)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+              <span>{STUDIO_CONFIG.ctaLabel}</span>
+              <FiArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+
+            {/* Rotating Plus -> Close Menu Trigger */}
+            <button
+              type="button"
+              onClick={() => {
+                setDrawerOpen((prev) => !prev);
+                setStatusOpen(false);
+              }}
+              aria-expanded={drawerOpen}
+              aria-controls="kinetic-studio-drawer"
+              aria-label={drawerOpen ? "Close studio menu" : "Open studio menu"}
+              className="w-9 h-9 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/10 flex items-center justify-center text-white transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-300">
+              <motion.span
+                animate={{ rotate: drawerOpen ? 45 : 0 }}
+                transition={{ duration: 0.25 }}
+                className="flex items-center justify-center">
+                <FiPlus className="w-4 h-4" aria-hidden="true" />
+              </motion.span>
+            </button>
           </div>
         </nav>
       </motion.header>
 
-      {/* Cyberpunk Slide-Over Side Drawer */}
+      {/* ==================== SLIDE-OVER STUDIO INDEX DRAWER ==================== */}
       <AnimatePresence>
-        {mobileMenuOpen && (
+        {drawerOpen && (
           <>
-            {/* Backdrop Blur Overlay */}
+            {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={closeMenu}
-              className="fixed inset-0 z-40 bg-black/80 backdrop-blur-md lg:hidden"
+              onClick={() => setDrawerOpen(false)}
+              className="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm"
             />
 
-            {/* Slide-Over Drawer Container */}
-            <motion.div
+            {/* Slide-Over Panel */}
+            <motion.aside
+              id="kinetic-studio-drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Studio Navigation Index"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-sm bg-[#050508] border-l-2 border-amber-500/40 p-6 flex flex-col justify-between shadow-2xl lg:hidden font-baloo text-white"
-            >
-              {/* Drawer Top Header */}
+              transition={{ type: "spring", damping: 28, stiffness: 260 }}
+              className="syncxel-studio-scroll fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-[#0B0B0D] border-l border-white/15 p-6 sm:p-8 flex flex-col justify-between text-zinc-100 overflow-y-auto shadow-2xl">
               <div>
-                <div className="flex items-center justify-between border-b border-amber-500/20 pb-4 mb-8">
-                  <div className="flex items-center space-x-2">
-                    <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-                    <span className="font-mono text-xs text-amber-400 uppercase tracking-widest">
-                      NAVIGATOR // MENU
-                    </span>
-                  </div>
+                {/* Drawer Header with working [ESC] button */}
+                <div className="flex items-center justify-between pb-4 border-b border-white/10">
+                  <span className="text-[11px] font-mono uppercase tracking-widest text-lime-300">
+                    Index // {STUDIO_CONFIG.name}
+                  </span>
                   <button
-                    onClick={closeMenu}
-                    className="text-slate-400 hover:text-white font-mono text-xs uppercase border border-amber-500/30 px-2 py-1 rounded"
-                  >
+                    type="button"
+                    onClick={() => setDrawerOpen(false)}
+                    className="text-[10px] font-mono uppercase px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-white/[0.15] text-zinc-300 border border-white/10 transition-colors cursor-pointer">
                     [ESC]
                   </button>
                 </div>
 
-                {/* Cyberpunk Navigation Links List */}
-                <div className="flex flex-col space-y-4">
-                  {navLinks?.map((link, index) => (
+                {/* Primary Kinetic Links */}
+                <nav aria-label="Drawer Links" className="mt-6 space-y-2">
+                  {NAV_ITEMS.map((item, idx) => (
                     <motion.a
-                      key={index}
-                      href={link.href}
-                      onClick={closeMenu}
-                      initial={{ opacity: 0, x: 20 }}
+                      key={item.label}
+                      href={item.href}
+                      onClick={(e) => handleAnchorClick(e, item.href)}
+                      initial={{ opacity: 0, x: 18 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.08 + 0.1 }}
-                      className="group flex items-center justify-between p-3.5 rounded-xl bg-[#0a0a0f] border border-amber-500/10 hover:border-amber-500/40 hover:bg-amber-500/5 transition-all"
-                    >
-                      <span className="font-bricolage text-xl font-bold text-slate-200 group-hover:text-amber-400">
-                        {link.label}
-                      </span>
-                      <span className="font-mono text-xs text-amber-500/60">
-                        {link.code}
-                      </span>
+                      transition={{ delay: idx * 0.06 + 0.08 }}
+                      className="group flex items-center justify-between p-3.5 rounded-2xl bg-white/[0.03] hover:bg-lime-300 hover:text-zinc-950 border border-white/[0.06] transition-all duration-200">
+                      <div className="flex items-baseline gap-3">
+                        <span className="text-[11px] font-mono text-zinc-500 group-hover:text-zinc-800">
+                          {item.index}
+                        </span>
+                        <span className="text-2xl font-bold tracking-tight">
+                          {item.label}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        {item.count && (
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/10 group-hover:bg-zinc-950 group-hover:text-lime-300">
+                            {item.count}
+                          </span>
+                        )}
+                        <FiArrowUpRight className="w-4 h-4 opacity-60 group-hover:opacity-100" />
+                      </div>
                     </motion.a>
                   ))}
+                </nav>
+
+                {/* Recent Case Studies Mini-Shelf */}
+                <div className="mt-7 pt-6 border-t border-white/10">
+                  <div className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 mb-3">
+                    Selected Drops
+                  </div>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    {FEATURED_RELEASES.map((drop) => (
+                      <a
+                        key={drop.title}
+                        href={drop.href}
+                        onClick={(e) => handleAnchorClick(e, drop.href)}
+                        className="p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.08] transition-colors">
+                        <div className="text-[10px] font-mono text-lime-300">
+                          {drop.year}
+                        </div>
+                        <div className="text-xs font-bold text-white mt-1">
+                          {drop.title}
+                        </div>
+                        <div className="text-[11px] text-zinc-400 mt-0.5">
+                          {drop.category}
+                        </div>
+                      </a>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              {/* Drawer Bottom Actions */}
-              <div className="space-y-4 pt-6 border-t border-amber-500/20">
-                <button
-                  onClick={closeMenu}
-                  className="w-full py-3.5 bg-amber-500 text-slate-950 font-bold font-bricolage text-sm uppercase tracking-wider rounded-xl shadow-lg shadow-amber-500/20 flex justify-center items-center gap-2 cursor-pointer hover:bg-amber-400 transition-all"
-                >
-                  <TbTruckDelivery className="w-5 h-5 text-slate-900" />
-                  Order Online (3 Items)
-                </button>
+              {/* Drawer Footer */}
+              <div className="pt-6 mt-6 border-t border-white/10 space-y-3">
+                <a
+                  href={STUDIO_CONFIG.ctaHref}
+                  onClick={(e) => handleAnchorClick(e, STUDIO_CONFIG.ctaHref)}
+                  className="w-full py-3.5 rounded-full bg-lime-300 hover:bg-lime-200 text-zinc-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors">
+                  <span>{STUDIO_CONFIG.ctaLabel}</span>
+                  <FiArrowUpRight className="w-4 h-4" />
+                </a>
 
-                <div className="flex items-center justify-between text-[10px] font-mono text-emerald-400 bg-emerald-950/20 p-2.5 rounded-lg border border-emerald-500/20">
-                  <span className="flex items-center space-x-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                    <span>KITCHEN ACTIVE</span>
+                <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400 pt-1">
+                  <span className="flex items-center gap-1.5 text-lime-300">
+                    <span className="w-1.5 h-1.5 rounded-full bg-lime-300 animate-ping" />
+                    {STUDIO_CONFIG.availabilityBadge}
                   </span>
-                  <span>12M ESTIMATE</span>
+                  <a
+                    href={`mailto:${STUDIO_CONFIG.email}`}
+                    className="hover:text-white transition-colors">
+                    {STUDIO_CONFIG.email}
+                  </a>
                 </div>
               </div>
-            </motion.div>
+            </motion.aside>
           </>
         )}
       </AnimatePresence>
