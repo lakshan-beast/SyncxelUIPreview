@@ -84,10 +84,12 @@ export const UI_PACKS_META = [
     category: "Footers",
     price: "$12",
     sales: "Popular",
-    description:
-      "5 Production-ready responsive footers built with React, Tailwind CSS & Framer Motion. Features newsletter integration and multi-column navigation.",
+     description:
+      "5 Production-ready React & Tailwind footers featuring interactive live timezone clocks, CLI copy widgets, system uptime telemetry, newsletter validation, and oversized editorial watermarks.",
     checkoutUrl: "https://syncxel.lemonsqueezy.com/buy/footer-pack-id",
   },
+
+
   // {
   //   id: "cta-pack-01",
   //   slug: "cta",
