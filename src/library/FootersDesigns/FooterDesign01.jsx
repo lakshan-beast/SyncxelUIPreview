@@ -1,309 +1,344 @@
-// import { useState } from "react";
-// import { motion } from "framer-motion";
 
-// export default function PremiumFooterOne() {
-//   const [email, setEmail] = useState("");
 
-//   const handleSubscribe = (e) => {
-//     e.preventDefault();
-//     if (email) {
-//       alert([SUCCESS]`Email registered to telemetry core: ${email}`);
-//       setEmail("");
-//     }
-//   };
-
-//   return (
-//     <footer className="w-full bg-white text-neutral-900 border-t border-neutral-100 px-6 md:px-16 py-12 font-sans relative overflow-hidden selection:bg-neutral-100">
-//       {/* 1. LEFT-ALIGNED TINY SYNTAX COMMENT */}
-//       <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-10">
-//         <div className="space-y-4 max-w-xs">
-//           <div className="space-y-1">
-//             <span className="font-mono text-[10px] text-neutral-400 block tracking-wider uppercase select-none">
-//               {"// end_of_file / system_footer"}
-//             </span>
-//             <h3 className="font-mono text-sm font-bold tracking-tight text-black">
-//               syncxel.core
-//             </h3>
-//           </div>
-//           <p className="text-xs text-neutral-500 leading-relaxed">
-//             A precise front-end engineering collective delivering
-//             production-grade components without the visual noise.
-//           </p>
-//         </div>
-
-//         {/* 2. LINKS PACK (CLEAN NAVIGATION) */}
-//         <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 md:gap-16">
-//           <div className="space-y-3">
-//             <span className="font-mono text-[9px] text-neutral-400 uppercase select-none">
-//               {"// resources"}
-//             </span>
-//             <ul className="space-y-2 text-xs text-neutral-600 font-medium">
-//               <li className="hover:text-black cursor-pointer transition-colors">
-//                 Documentation
-//               </li>
-//               <li className="hover:text-black cursor-pointer transition-colors">
-//                 Architecture
-//               </li>
-//               <li className="hover:text-black cursor-pointer transition-colors">
-//                 Changelog
-//               </li>
-//             </ul>
-//           </div>
-//           <div className="space-y-3">
-//             <span className="font-mono text-[9px] text-neutral-400 uppercase select-none">
-//               {"// legal"}
-//             </span>
-//             <ul className="space-y-2 text-xs text-neutral-600 font-medium">
-//               <li className="hover:text-black cursor-pointer transition-colors">
-//                 Privacy Policy
-//               </li>
-//               <li className="hover:text-black cursor-pointer transition-colors">
-//                 Terms of Service
-//               </li>
-//               <li className="hover:text-black cursor-pointer transition-colors">
-//                 License
-//               </li>
-//             </ul>
-//           </div>
-//         </div>
-
-//         {/* 3. CLEAN NEWSLETTER INPUT WITH SPRING PHYSICS BUTTON */}
-//         <div className="space-y-3 w-full md:w-auto">
-//           <span className="font-mono text-[9px] text-neutral-400 uppercase select-none">
-//             {"// subscribe_to_telemetry"}
-//           </span>
-//           <form
-//             onSubmit={handleSubscribe}
-//             className="flex flex-col sm:flex-row gap-2 max-w-md w-full relative">
-//             <div className="relative flex-1">
-//               <input
-//                 type="email"
-//                 required
-//                 placeholder="developer@domain.com"
-//                 value={email}
-//                 onChange={(e) => setEmail(e.target.value)}
-//                 className="w-full bg-white text-black font-mono text-xs border border-neutral-200 px-3 py-2.5 rounded focus:outline-none focus:border-black transition-colors min-w-[200px]"
-//               />
-//             </div>
-
-//             <motion.button
-//               whileTap={{ scale: 0.92 }}
-//               transition={{ type: "spring", stiffness: 400, damping: 15 }}
-//               type="submit"
-//               className="bg-black text-white font-mono text-xs border border-black px-4 py-2.5 rounded hover:bg-neutral-900 transition-colors duration-200 text-center whitespace-nowrap">
-//               {/* PC Screen View */}
-//               <span className="hidden lg:inline-block">
-//                 <span className="text-sky-400">return</span> sub();
-//               </span>
-//               {/* Mobile/Tablet View */}
-//               <span className="inline-block lg:hidden font-sans font-medium">
-//                 Subscribe
-//               </span>
-//             </motion.button>
-//           </form>
-//         </div>
-//       </div>
-
-//       {/* 4. BOTTOM METADATA BAR */}
-//       <div className="max-w-7xl mx-auto border-t border-neutral-100 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
-//         <span className="font-mono text-[9px] text-neutral-400">
-//           &copy; {new Date().getFullYear()} SyncXel. All rights reserved.
-//         </span>
-//         <div className="font-mono text-[9px] text-neutral-400 tracking-tight space-x-3 select-none">
-//           <span className="text-emerald-600 font-bold">[ONLINE]</span>
-//           <span>[SHARDS: 01-A]</span>
-//         </div>
-//       </div>
-//     </footer>
-//   );
-// }
+/**
+ * ============================================================================
+ * Syncxel Studio — Supreme Footer Component Pack (Design 01: Luxury Editorial)
+ * ============================================================================
+ * Dependencies : react, framer-motion, react-icons
+ * Install      : npm install framer-motion react-icons
+ * Features     :
+ *   - Editorial dark-mode split architecture with subtle ambient glow
+ *   - Working newsletter subscription with validation, loading & success states
+ *   - Clean navigation index, animated underline social links & Back-to-Top button
+ *   - Iframe-safe anchor handling, ARIA live regions & keyboard focus rings
+ * ============================================================================
+ */
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import {
+  FiArrowRight,
+  FiArrowUp,
+  FiArrowUpRight,
+  FiCheck,
+  FiAlertCircle,
+} from "react-icons/fi";
 
-const socialLinks = [
-  { name: "X / Twitter", href: "#" },
-  { name: "Instagram", href: "#" },
-  { name: "LinkedIn", href: "#" },
-  { name: "GitHub", href: "#" },
+// ============================================================================
+// [1] CONFIGURATION & DATA — Customize studio brand, links & newsletter text
+// ============================================================================
+
+const BRAND_CONFIG = {
+  name: "Aether",
+  accentDot: ".",
+  tagline:
+    "Crafting uncompromising digital experiences, minimalist interfaces, and high-performance engineering systems for visionary brands worldwide.",
+  statusText: "Available for Q2 Commissions",
+  copyrightHolder: "Aether Studio",
+};
+
+const QUICK_NAV_LINKS = [
+  { name: "Selected Work", href: "#work" },
+  { name: "Capabilities", href: "#services" },
+  { name: "Studio", href: "#about" },
+  { name: "Journal", href: "#journal" },
 ];
 
-const legalLinks = [
-  { name: "Privacy Policy", href: "#" },
-  { name: "Terms of Service", href: "#" },
-  { name: "Cookie Settings", href: "#" },
+const SOCIAL_LINKS = [
+  { name: "X / Twitter", href: "#twitter" },
+  { name: "Instagram", href: "#instagram" },
+  { name: "LinkedIn", href: "#linkedin" },
+  { name: "GitHub", href: "#github" },
 ];
+
+const LEGAL_LINKS = [
+  { name: "Privacy Policy", href: "#privacy" },
+  { name: "Terms of Service", href: "#terms" },
+  { name: "Cookie Settings", href: "#cookies" },
+];
+
+const NEWSLETTER_CONFIG = {
+  eyebrow: "[ Stay Updated ]",
+  heading: "Subscribe to our dispatch",
+  description:
+    "Receive curated design engineering notes, case studies, and early releases. Zero spam.",
+  placeholder: "Enter your email address",
+  buttonText: "Join",
+  successMessage: "You're on the list. Welcome to the inner circle.",
+  errorMessage: "Please enter a valid email address.",
+};
+
+// ============================================================================
+// [2] COMPONENT LOGIC
+// ============================================================================
 
 export default function LuxuryFooter() {
   const [email, setEmail] = useState("");
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [status, setStatus] = useState("idle"); // 'idle' | 'loading' | 'success' | 'error'
 
+  // [HANDLER]: Newsletter form submission with email validation
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!email) return;
+    const trimmed = email.trim();
 
-    setIsLoading(true);
+    if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      setStatus("error");
+      return;
+    }
+
+    setStatus("loading");
+
+    // Simulate async API call (Replace with Resend / Mailchimp / ConvertKit API)
     setTimeout(() => {
-      setIsLoading(false);
-      setIsSubmitted(true);
+      setStatus("success");
       setEmail("");
-      setTimeout(() => setIsSubmitted(false), 5000);
-    }, 1000);
+      setTimeout(() => setStatus("idle"), 5000);
+    }, 900);
+  };
+
+  // [HANDLER]: Iframe-safe anchor click handler (prevents preview reload loops)
+  const handleAnchorClick = (e, href) => {
+    if (href.startsWith("#")) {
+      e.preventDefault();
+      if (href === "#top") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      const target = document.querySelector(href);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  };
+
+  // [HANDLER]: Smooth scroll back to top of page
+  const handleScrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
-    <footer className="relative bg-[#09090b] text-zinc-300 border-t border-zinc-800/60 overflow-hidden font-sans">
-      {/* Subtle ambient background glow */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[250px] bg-gradient-to-tr from-amber-500/5 via-indigo-500/5 to-transparent blur-[120px] pointer-events-none" />
+    <footer className="relative bg-[#09090b] text-zinc-300 border-t border-zinc-800/70 overflow-hidden font-sans select-none">
+      {/* Subtle Ambient Glow */}
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[560px] h-[240px] bg-gradient-to-tr from-amber-500/[0.06] via-indigo-500/[0.04] to-transparent blur-[120px] pointer-events-none"
+      />
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-20 pb-12 relative z-10">
-        {/* Main Split Grid (Design 3: Left Info, Right Newsletter) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start pb-16 border-b border-zinc-800/80">
-          {/* Left Column: Brand & Info (Span 6) */}
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-16 sm:pt-20 pb-10 relative z-10">
+        {/* ==================== TOP SPLIT ARCHITECTURE ==================== */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start pb-14 border-b border-zinc-800/80">
+          {/* Left Column: Brand Identity, Quick Index & Socials (6 Cols) */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6 space-y-6">
-            {/* Logo / Brand Mark (Custom Inline SVG Star/Diamond) */}
-            <div className="flex items-center space-x-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-zinc-100 to-zinc-400 flex items-center justify-center text-zinc-950 font-bold shadow-lg shadow-white/5">
-                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                  <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
-                </svg>
-              </div>
-              <span className="text-xl font-semibold tracking-wider text-white uppercase font-mono">
-                Aether<span className="text-amber-400">.</span>
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6 space-y-6"
+          >
+            {/* Brand Logo + Live Commission Badge */}
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <a
+                href="#top"
+                onClick={(e) => handleAnchorClick(e, "#top")}
+                className="inline-flex items-center space-x-3 group rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              >
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-zinc-100 to-zinc-400 flex items-center justify-center text-zinc-950 font-bold shadow-lg shadow-white/5 group-hover:rotate-12 transition-transform duration-300">
+                  <svg
+                    className="w-4 h-4 fill-current"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
+                  </svg>
+                </div>
+                <span className="text-xl font-semibold tracking-wider text-white uppercase font-mono">
+                  {BRAND_CONFIG.name}
+                  <span className="text-amber-400">{BRAND_CONFIG.accentDot}</span>
+                </span>
+              </a>
+
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900/90 border border-zinc-800 text-[11px] font-mono text-zinc-400">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span>{BRAND_CONFIG.statusText}</span>
               </span>
             </div>
 
-            {/* Description */}
+            {/* Brand Manifesto */}
             <p className="text-zinc-400 text-sm md:text-base leading-relaxed max-w-md font-light">
-              Crafting uncompromising digital experiences, minimalist
-              interfaces, and high-performance engineering systems for visionary
-              brands worldwide.
+              {BRAND_CONFIG.tagline}
             </p>
 
-            {/* Social Nav Links */}
-            <div className="pt-2 flex flex-wrap gap-x-8 gap-y-3">
-              {socialLinks.map((link) => (
+            {/* Primary Navigation Index */}
+            <nav
+              aria-label="Footer Directory"
+              className="pt-1 flex flex-wrap gap-x-6 gap-y-2 border-t border-zinc-800/60"
+            >
+              {QUICK_NAV_LINKS.map((item) => (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  onClick={(e) => handleAnchorClick(e, item.href)}
+                  className="text-sm text-zinc-300 hover:text-amber-300 transition-colors duration-200 py-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                >
+                  {item.name}
+                </a>
+              ))}
+            </nav>
+
+            {/* Social Links with Animated Amber Underline */}
+            <div className="pt-1 flex flex-wrap gap-x-7 gap-y-3">
+              {SOCIAL_LINKS.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
-                  className="text-xs uppercase tracking-widest text-zinc-400 hover:text-white transition-colors duration-300 relative group py-1">
-                  {link.name}
+                  onClick={(e) => handleAnchorClick(e, link.href)}
+                  className="inline-flex items-center gap-1 text-xs uppercase tracking-widest text-zinc-400 hover:text-white transition-colors duration-300 relative group py-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                >
+                  <span>{link.name}</span>
+                  <FiArrowUpRight
+                    aria-hidden="true"
+                    className="w-3 h-3 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                  />
                   <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-amber-400 transition-all duration-300 group-hover:w-full" />
                 </a>
               ))}
             </div>
           </motion.div>
 
-          {/* Right Column: Newsletter Integration (Span 6) */}
+          {/* Right Column: Newsletter Subscription (6 Cols) */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6 lg:pl-8 lg:border-l lg:border-zinc-800/80 space-y-6">
+            transition={{ duration: 0.55, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6 lg:pl-10 lg:border-l lg:border-zinc-800/80 space-y-5"
+          >
             <div>
               <span className="text-xs font-mono uppercase tracking-widest text-amber-400/90 mb-2 block">
-                [ Stay Updated ]
+                {NEWSLETTER_CONFIG.eyebrow}
               </span>
               <h3 className="text-xl md:text-2xl font-light text-white tracking-tight">
-                Subscribe to our newsletter
+                {NEWSLETTER_CONFIG.heading}
               </h3>
-              <p className="text-zinc-400 text-sm mt-1.5 font-light">
-                Receive curated insights, design engineering notes, and early
-                releases. No spam.
+              <p className="text-zinc-400 text-sm mt-1.5 font-light leading-relaxed max-w-md">
+                {NEWSLETTER_CONFIG.description}
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="relative max-w-md">
-              <div className="relative flex items-center bg-zinc-900/80 border border-zinc-800 rounded-2xl p-1.5 transition-all duration-300 focus-within:border-amber-400/50 focus-within:ring-2 focus-within:ring-amber-400/10 shadow-2xl">
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              className="max-w-md space-y-3"
+            >
+              <div
+                className={`relative flex items-center bg-zinc-900/90 border rounded-2xl p-1.5 transition-all duration-300 shadow-2xl ${
+                  status === "error"
+                    ? "border-rose-500/60 ring-2 ring-rose-500/15"
+                    : "border-zinc-800 focus-within:border-amber-400/60 focus-within:ring-2 focus-within:ring-amber-400/10"
+                }`}
+              >
+                <label htmlFor="luxury-footer-email" className="sr-only">
+                  Email address
+                </label>
                 <input
+                  id="luxury-footer-email"
                   type="email"
-                  required
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email address"
-                  className="w-full bg-transparent px-4 py-3 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none"
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (status === "error") setStatus("idle");
+                  }}
+                  placeholder={NEWSLETTER_CONFIG.placeholder}
+                  className="w-full bg-transparent px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none"
                 />
 
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  disabled={isLoading}
+                  disabled={status === "loading"}
                   type="submit"
-                  className="flex items-center justify-center px-6 py-3 bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-medium uppercase tracking-wider rounded-xl transition-colors duration-200 disabled:opacity-50 shrink-0">
-                  {isLoading ? (
-                    <span className="w-4 h-4 border-2 border-zinc-950 border-t-transparent rounded-full animate-spin" />
+                  className="flex items-center justify-center gap-2 px-6 py-3 bg-zinc-100 hover:bg-amber-300 text-zinc-950 text-xs font-semibold uppercase tracking-wider rounded-xl transition-colors duration-200 disabled:opacity-50 shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                >
+                  {status === "loading" ? (
+                    <span
+                      aria-label="Submitting"
+                      className="w-4 h-4 border-2 border-zinc-950 border-t-transparent rounded-full animate-spin"
+                    />
                   ) : (
                     <>
-                      <span>Join</span>
-                      {/* Inline Arrow Right SVG */}
-                      <svg
-                        className="w-3.5 h-3.5 ml-2 stroke-current"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        strokeWidth="2.5">
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M5 12h14M12 5l7 7-7 7"
-                        />
-                      </svg>
+                      <span>{NEWSLETTER_CONFIG.buttonText}</span>
+                      <FiArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </>
                   )}
                 </motion.button>
               </div>
 
-              {/* Success Notification Animation */}
-              <AnimatePresence>
-                {isSubmitted && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    className="absolute -bottom-10 left-0 flex items-center space-x-2 text-emerald-400 text-xs font-mono">
-                    {/* Inline Checkmark SVG */}
-                    <svg
-                      className="w-4 h-4 stroke-current"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      strokeWidth="2">
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M20 6L9 17l-5-5"
+              {/* Safe In-Flow Status Feedback (Never clips on mobile) */}
+              <div aria-live="polite" className="min-h-[22px]">
+                <AnimatePresence mode="wait">
+                  {status === "success" && (
+                    <motion.p
+                      key="success"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      className="flex items-center gap-2 text-emerald-400 text-xs font-mono"
+                    >
+                      <FiCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>{NEWSLETTER_CONFIG.successMessage}</span>
+                    </motion.p>
+                  )}
+
+                  {status === "error" && (
+                    <motion.p
+                      key="error"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      className="flex items-center gap-2 text-rose-400 text-xs font-mono"
+                    >
+                      <FiAlertCircle
+                        className="w-4 h-4 shrink-0"
+                        aria-hidden="true"
                       />
-                    </svg>
-                    <span>
-                      You have successfully subscribed to the inner circle.
-                    </span>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                      <span>{NEWSLETTER_CONFIG.errorMessage}</span>
+                    </motion.p>
+                  )}
+                </AnimatePresence>
+              </div>
             </form>
           </motion.div>
         </div>
 
-        {/* Bottom Bar: Copyright & Legal */}
+        {/* ==================== BOTTOM LEGAL & BACK-TO-TOP BAR ==================== */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 font-light gap-4">
-          <p>
-            © {new Date().getFullYear()} Aether Studio. All rights reserved.
+          <p className="text-center sm:text-left">
+            © {new Date().getFullYear()} {BRAND_CONFIG.copyrightHolder}. All
+            rights reserved.
           </p>
 
-          <div className="flex items-center space-x-6">
-            {legalLinks.map((item) => (
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            {LEGAL_LINKS.map((item) => (
               <a
                 key={item.name}
                 href={item.href}
-                className="hover:text-zinc-300 transition-colors duration-200">
+                onClick={(e) => handleAnchorClick(e, item.href)}
+                className="hover:text-zinc-200 transition-colors duration-200 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              >
                 {item.name}
               </a>
             ))}
+
+            {/* Back-to-Top Action */}
+            <button
+              type="button"
+              onClick={handleScrollToTop}
+              aria-label="Scroll back to top"
+              className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-amber-300 font-mono text-[11px] uppercase tracking-wider pl-3 border-l border-zinc-800 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            >
+              <span>Top</span>
+              <FiArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
           </div>
         </div>
       </div>
