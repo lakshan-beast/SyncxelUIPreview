@@ -4,12 +4,13 @@ export const UI_PACKS_META = [
     slug: "navbars",
     title: "Modern Navbar Component Pack",
     category: "Navbars",
-    price: "$12",
-    sales: "Popular",
+    price: "$14",
+    sales: "Best Seller",
     description:
-      "Responsive sticky navbars, mobile hamburger drawers, dropdown menus, and glassmorphic header variations built with React and Tailwind CSS.",
+      "5 Production-ready React & Tailwind navbars featuring a live-preview SaaS Mega-Menu, ⌘K Command Search, E-Commerce Slide-Over Bag, Web3 Wallet Modal, and Luxury Editorial Drawer.",
     checkoutUrl: "https://syncxel.lemonsqueezy.com/buy/navbar-pack-id",
   },
+
   {
     id: "hero-pack-01",
     slug: "hero",
@@ -87,28 +88,28 @@ export const UI_PACKS_META = [
       "5 Production-ready responsive footers built with React, Tailwind CSS & Framer Motion. Features newsletter integration and multi-column navigation.",
     checkoutUrl: "https://syncxel.lemonsqueezy.com/buy/footer-pack-id",
   },
-  {
-    id: "cta-pack-01",
-    slug: "cta",
-    title: "High-Converting CTA Sections Pack",
-    category: "CTA Sections",
-    price: "$12",
-    sales: "New",
-    description:
-      "Bold call-to-action banners, gradient panels, split layouts, and newsletter capture sections designed to turn visitors into customers.",
-    checkoutUrl: "https://syncxel.lemonsqueezy.com/buy/cta-pack-id",
-  },
-  {
-    id: "landing-pack-01",
-    slug: "landing",
-    title: "Full Landing Page Architectures Pack",
-    category: "Landing Pages",
-    price: "$24",
-    sales: "Complete",
-    description:
-      "End-to-end multi-section landing page layouts combining hero, features, social proof, pricing, and footer blocks.",
-    checkoutUrl: "https://syncxel.lemonsqueezy.com/buy/landing-pack-id",
-  },
+  // {
+  //   id: "cta-pack-01",
+  //   slug: "cta",
+  //   title: "High-Converting CTA Sections Pack",
+  //   category: "CTA Sections",
+  //   price: "$12",
+  //   sales: "New",
+  //   description:
+  //     "Bold call-to-action banners, gradient panels, split layouts, and newsletter capture sections designed to turn visitors into customers.",
+  //   checkoutUrl: "https://syncxel.lemonsqueezy.com/buy/cta-pack-id",
+  // },
+  // {
+  //   id: "landing-pack-01",
+  //   slug: "landing",
+  //   title: "Full Landing Page Architectures Pack",
+  //   category: "Landing Pages",
+  //   price: "$24",
+  //   sales: "Complete",
+  //   description:
+  //     "End-to-end multi-section landing page layouts combining hero, features, social proof, pricing, and footer blocks.",
+  //   checkoutUrl: "https://syncxel.lemonsqueezy.com/buy/landing-pack-id",
+  // },
 ];
 
 // Lazy loaders: පරිශීලකයා බලන pack එකේ designs 5 විතරක් memory එකට load කරනවා
@@ -202,11 +203,31 @@ const DESIGN_LOADERS = {
       import("../library/TestimonialsDesigns/TestimonialsDesign05"),
     ]);
     return [
-      { id: "testimonials-01", title: "Testimonials Design 01", Component: d1.default },
-      { id: "testimonials-02", title: "Testimonials Design 02", Component: d2.default },
-      { id: "testimonials-03", title: "Testimonials Design 03", Component: d3.default },
-      { id: "testimonials-04", title: "Testimonials Design 04", Component: d4.default },
-      { id: "testimonials-05", title: "Testimonials Design 05", Component: d5.default },
+      {
+        id: "testimonials-01",
+        title: "Testimonials Design 01",
+        Component: d1.default,
+      },
+      {
+        id: "testimonials-02",
+        title: "Testimonials Design 02",
+        Component: d2.default,
+      },
+      {
+        id: "testimonials-03",
+        title: "Testimonials Design 03",
+        Component: d3.default,
+      },
+      {
+        id: "testimonials-04",
+        title: "Testimonials Design 04",
+        Component: d4.default,
+      },
+      {
+        id: "testimonials-05",
+        title: "Testimonials Design 05",
+        Component: d5.default,
+      },
     ];
   },
   faq: async () => {
@@ -241,38 +262,38 @@ const DESIGN_LOADERS = {
       { id: "footer-05", title: "Footer Design 05", Component: d5.default },
     ];
   },
-  cta: async () => {
-    const [d1, d2, d3, d4, d5] = await Promise.all([
-      import("../library/CTADesigns/CTADesign01"),
-      import("../library/CTADesigns/CTADesign02"),
-      import("../library/CTADesigns/CTADesign03"),
-      import("../library/CTADesigns/CTADesign04"),
-      import("../library/CTADesigns/CTADesign05"),
-    ]);
-    return [
-      { id: "cta-01", title: "CTA Banner 01", Component: d1.default },
-      { id: "cta-02", title: "CTA Banner 02", Component: d2.default },
-      { id: "cta-03", title: "CTA Banner 03", Component: d3.default },
-      { id: "cta-04", title: "CTA Banner 04", Component: d4.default },
-      { id: "cta-05", title: "CTA Banner 05", Component: d5.default },
-    ];
-  },
-  landing: async () => {
-    const [d1, d2, d3, d4, d5] = await Promise.all([
-      import("../library/LandingPagesDesigns/LandingDesign01"),
-      import("../library/LandingPagesDesigns/LandingDesign02"),
-      import("../library/LandingPagesDesigns/LandingDesign03"),
-      import("../library/LandingPagesDesigns/LandingDesign04"),
-      import("../library/LandingPagesDesigns/LandingDesign05"),
-    ]);
-    return [
-      { id: "landing-01", title: "Landing Architecture 01", Component: d1.default },
-      { id: "landing-02", title: "Landing Architecture 02", Component: d2.default },
-      { id: "landing-03", title: "Landing Architecture 03", Component: d3.default },
-      { id: "landing-04", title: "Landing Architecture 04", Component: d4.default },
-      { id: "landing-05", title: "Landing Architecture 05", Component: d5.default },
-    ];
-  },
+  // cta: async () => {
+  //   const [d1, d2, d3, d4, d5] = await Promise.all([
+  //     import("../library/CTADesigns/CTADesign01"),
+  //     import("../library/CTADesigns/CTADesign02"),
+  //     import("../library/CTADesigns/CTADesign03"),
+  //     import("../library/CTADesigns/CTADesign04"),
+  //     import("../library/CTADesigns/CTADesign05"),
+  //   ]);
+  //   return [
+  //     { id: "cta-01", title: "CTA Banner 01", Component: d1.default },
+  //     { id: "cta-02", title: "CTA Banner 02", Component: d2.default },
+  //     { id: "cta-03", title: "CTA Banner 03", Component: d3.default },
+  //     { id: "cta-04", title: "CTA Banner 04", Component: d4.default },
+  //     { id: "cta-05", title: "CTA Banner 05", Component: d5.default },
+  //   ];
+  // },
+  // landing: async () => {
+  //   const [d1, d2, d3, d4, d5] = await Promise.all([
+  //     import("../library/LandingPagesDesigns/LandingDesign01"),
+  //     import("../library/LandingPagesDesigns/LandingDesign02"),
+  //     import("../library/LandingPagesDesigns/LandingDesign03"),
+  //     import("../library/LandingPagesDesigns/LandingDesign04"),
+  //     import("../library/LandingPagesDesigns/LandingDesign05"),
+  //   ]);
+  //   return [
+  //     { id: "landing-01", title: "Landing Architecture 01", Component: d1.default },
+  //     { id: "landing-02", title: "Landing Architecture 02", Component: d2.default },
+  //     { id: "landing-03", title: "Landing Architecture 03", Component: d3.default },
+  //     { id: "landing-04", title: "Landing Architecture 04", Component: d4.default },
+  //     { id: "landing-05", title: "Landing Architecture 05", Component: d5.default },
+  //   ];
+  // },
 };
 
 export async function loadPackDesigns(slug) {
