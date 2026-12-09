@@ -49,10 +49,10 @@ export const UI_PACKS_META = [
     slug: "pricing",
     title: "Dynamic Pricing Tables Pack",
     category: "Pricing & Tables",
-    price: "$14",
+    price: "$16",
     sales: "Popular",
     description:
-      "High-converting monthly and annual toggle pricing grids, comparison tables, and feature-highlight cards built for SaaS landing pages.",
+      "5 Production-ready React & Tailwind pricing systems featuring a Fanned Studio Deck, Monthly/Yearly SaaS Toggle, Enterprise Comparison Matrix, Interactive Seat/Add-On Bento Builder, and Lifetime Pass Vault.",
     checkoutUrl: "https://syncxel.lemonsqueezy.com/buy/pricing-pack-id",
   },
   {
@@ -74,9 +74,10 @@ export const UI_PACKS_META = [
     price: "$12",
     sales: "Essential",
     description:
-      "Smooth collapsible accordion components designed to address common customer queries cleanly without cluttering your page layout.",
+      "5 Production-ready React & Tailwind FAQ systems featuring live keyword search, Bento topic cards, sticky SaaS split layouts, deep-link sharing, and an interactive AI chat FAQ.",
     checkoutUrl: "https://syncxel.lemonsqueezy.com/buy/faq-pack-id",
   },
+
   {
     id: "footer-pack-01",
     slug: "footers",
@@ -84,11 +85,10 @@ export const UI_PACKS_META = [
     category: "Footers",
     price: "$12",
     sales: "Popular",
-     description:
+    description:
       "5 Production-ready React & Tailwind footers featuring interactive live timezone clocks, CLI copy widgets, system uptime telemetry, newsletter validation, and oversized editorial watermarks.",
     checkoutUrl: "https://syncxel.lemonsqueezy.com/buy/footer-pack-id",
   },
-
 
   // {
   //   id: "cta-pack-01",
