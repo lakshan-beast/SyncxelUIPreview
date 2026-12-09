@@ -10,7 +10,6 @@ export const UI_PACKS_META = [
       "5 Production-ready React & Tailwind navbars featuring a live-preview SaaS Mega-Menu, ⌘K Command Search, E-Commerce Slide-Over Bag, Web3 Wallet Modal, and Luxury Editorial Drawer.",
     checkoutUrl: "https://syncxel.lemonsqueezy.com/buy/navbar-pack-id",
   },
-
   {
     id: "hero-pack-01",
     slug: "hero",
@@ -19,7 +18,7 @@ export const UI_PACKS_META = [
     price: "$15",
     sales: "Best Seller",
     description:
-      "Eye-catching hero sections featuring badge pills, compelling CTA buttons, product mockup wrappers, and subtle Framer Motion micro-interactions.",
+      "5 Production-ready React & Tailwind hero sections featuring an Obsidian SaaS Command Stage, Light-Mode Fintech Split Hero, Live AI Prompt-to-UI Workbench, Hypercar Wind-Tunnel Configurator, and Luxury Esports Championship Stage.",
     checkoutUrl: "https://syncxel.lemonsqueezy.com/buy/hero-pack-id",
   },
   {
@@ -30,7 +29,7 @@ export const UI_PACKS_META = [
     price: "$19",
     sales: "Trending",
     description:
-      "Secure and modern React login, signup, forgot password, and OTP verification flows crafted with clean Tailwind CSS and smooth animations.",
+      "5 Production-ready React & Tailwind authentication systems featuring Password/Magic-Link/Passkey login, Light Glass multi-step onboarding, 6-digit 2FA OTP & FaceID gate, Telemetry HUD rings, and Enterprise workspace provisioning.",
     checkoutUrl: "https://syncxel.lemonsqueezy.com/buy/auth-pack-id",
   },
   {
@@ -38,10 +37,10 @@ export const UI_PACKS_META = [
     slug: "features",
     title: "Bento Grid & Feature Sections Pack",
     category: "Features",
-    price: "$15",
+    price: "$16",
     sales: "New",
     description:
-      "Modern Bento grid layouts and feature highlight cards designed to showcase your SaaS product's core strengths and technical capabilities.",
+      "5 Production-ready React & Tailwind feature sections including a Cursor-Tracking Spotlight Bento, Light Scroll-Story with live UI stages, Edge-Faded Marquee Stream, Interactive Token/RBAC Tabs, and Glass Telemetry Metrics.",
     checkoutUrl: "https://syncxel.lemonsqueezy.com/buy/feature-pack-id",
   },
   {
@@ -63,7 +62,7 @@ export const UI_PACKS_META = [
     price: "$12",
     sales: "New",
     description:
-      "Engaging review cards, grid layouts, and animated testimonial carousels to build instant trust and credibility with your website visitors.",
+      "Production-ready React & Tailwind social proof systems featuring a Split-Stage Impact Carousel, Light-Mode Masonry Wall of Love with persona filters, Interactive Cinema Video Stories, and an Executive Logo-Switcher Spotlight.",
     checkoutUrl: "https://syncxel.lemonsqueezy.com/buy/testimonials-pack-id",
   },
   {
@@ -77,7 +76,6 @@ export const UI_PACKS_META = [
       "5 Production-ready React & Tailwind FAQ systems featuring live keyword search, Bento topic cards, sticky SaaS split layouts, deep-link sharing, and an interactive AI chat FAQ.",
     checkoutUrl: "https://syncxel.lemonsqueezy.com/buy/faq-pack-id",
   },
-
   {
     id: "footer-pack-01",
     slug: "footers",

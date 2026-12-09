@@ -895,343 +895,933 @@
 //   );
 // }
 
-import React, { useState } from "react";
+// import React, { useState } from "react";
+// import { motion, AnimatePresence } from "framer-motion";
+// import {
+//   FaShieldAlt,
+//   FaHeartbeat,
+//   FaFire,
+//   FaBolt,
+//   FaBullseye,
+//   FaArrowRight,
+//   FaCheckCircle,
+//   FaTimes,
+//   FaLock,
+//   FaEnvelope,
+//   FaGithub,
+//   FaGoogle,
+// } from "react-icons/fa";
+
+// export default function OrbitOSAuth({ isOpen = true, onClose }) {
+//   const [step, setStep] = useState(1);
+//   const [discipline, setDiscipline] = useState("hypertrophy");
+//   const [email, setEmail] = useState("");
+//   const [password, setPassword] = useState("");
+//   const [intensity, setIntensity] = useState(85);
+//   const [isSuccess, setIsSuccess] = useState(false);
+
+//   // Dynamic accent colors based on discipline
+//   const disciplineThemes = {
+//     hypertrophy: {
+//       primary: "text-rose-500",
+//       bg: "bg-rose-500/10",
+//       border: "border-rose-500/50",
+//       glow: "shadow-[0_0_30px_rgba(244,63,94,0.3)]",
+//       ringColor: "#f43f5e",
+//     },
+//     endurance: {
+//       primary: "text-cyan-400",
+//       bg: "bg-cyan-400/10",
+//       border: "border-cyan-400/50",
+//       glow: "shadow-[0_0_30px_rgba(34,211,238,0.3)]",
+//       ringColor: "#22d3ee",
+//     },
+//     combat: {
+//       primary: "text-amber-400",
+//       bg: "bg-amber-400/10",
+//       border: "border-amber-400/50",
+//       glow: "shadow-[0_0_30px_rgba(251,191,36,0.3)]",
+//       ringColor: "#fbbf24",
+//     },
+//     hybrid: {
+//       primary: "text-lime-400",
+//       bg: "bg-lime-400/10",
+//       border: "border-lime-400/50",
+//       glow: "shadow-[0_0_30px_rgba(163,230,53,0.3)]",
+//       ringColor: "#a3e635",
+//     },
+//   };
+
+//   const currentTheme = disciplineThemes[discipline];
+//   const ringProgress = (step / 3) * 100;
+
+//   const handleComplete = (e) => {
+//     e.preventDefault();
+//     setIsSuccess(true);
+//     setTimeout(() => {
+//       if (onClose) onClose();
+//     }, 2500);
+//   };
+
+//   if (!isOpen) return null;
+
+//   return (
+//     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-xl p-4 overflow-hidden">
+//       {/* Background Cosmic Particle Grid */}
+//       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
+
+//       <motion.div
+//         initial={{ scale: 0.9, opacity: 0 }}
+//         animate={{ scale: 1, opacity: 1 }}
+//         exit={{ scale: 0.9, opacity: 0 }}
+//         className="relative w-full max-w-xl bg-zinc-950 border border-zinc-800 rounded-3xl p-8 overflow-hidden shadow-2xl">
+//         {/* Close Button */}
+//         <button
+//           onClick={onClose}
+//           className="absolute top-6 right-6 z-20 p-2.5 rounded-full bg-zinc-900 text-zinc-400 hover:text-white hover:bg-zinc-800 transition cursor-pointer">
+//           <FaTimes className="w-5 h-5" />
+//         </button>
+
+//         {/* Header HUD */}
+//         <div className="flex items-center justify-between mb-6">
+//           <div className="flex items-center space-x-2">
+//             <div
+//               className={`w-3 h-3 rounded-full animate-ping ${currentTheme.primary.replace("text-", "bg-")}`}
+//             />
+//             <span className="text-xs font-mono uppercase tracking-widest text-zinc-400">
+//               Orbit OS // Athlete Initializer
+//             </span>
+//           </div>
+//           <span className="text-xs font-mono text-zinc-500">
+//             STEP 0{step} / 03
+//           </span>
+//         </div>
+
+//         {/* Concentric Activity Rings Visualizer */}
+//         <div className="relative w-48 h-48 mx-auto mb-8 flex items-center justify-center">
+//           <svg className="w-full h-full transform -rotate-90">
+//             <circle
+//               cx="96"
+//               cy="96"
+//               r="80"
+//               stroke="currentColor"
+//               strokeWidth="8"
+//               className="text-zinc-900"
+//               fill="none"
+//             />
+//             <circle
+//               cx="96"
+//               cy="96"
+//               r="80"
+//               stroke={currentTheme.ringColor}
+//               strokeWidth="8"
+//               strokeDasharray={502.4}
+//               strokeDashoffset={502.4 - (502.4 * ringProgress) / 100}
+//               strokeLinecap="round"
+//               fill="none"
+//               className="transition-all duration-700 ease-out"
+//             />
+//           </svg>
+//           <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+//             <FaHeartbeat
+//               className={`w-8 h-8 ${currentTheme.primary} mb-1 animate-pulse`}
+//             />
+//             <span className="text-2xl font-black text-white tracking-tighter">
+//               {Math.round(ringProgress)}%
+//             </span>
+//             <span className="text-[10px] uppercase font-mono text-zinc-500">
+//               Sync Active
+//             </span>
+//           </div>
+//         </div>
+
+//         {/* Form Body */}
+//         <AnimatePresence mode="wait">
+//           {!isSuccess ? (
+//             <motion.div
+//               key={step}
+//               initial={{ x: 20, opacity: 0 }}
+//               animate={{ x: 0, opacity: 1 }}
+//               exit={{ x: -20, opacity: 0 }}
+//               transition={{ duration: 0.3 }}>
+//               {step === 1 && (
+//                 <div className="space-y-4">
+//                   <h3 className="text-lg font-bold text-white text-center mb-2">
+//                     Initialize Credentials
+//                   </h3>
+//                   <div className="relative">
+//                     <FaEnvelope className="absolute left-4 top-3.5 w-5 h-5 text-zinc-500" />
+//                     <input
+//                       type="email"
+//                       required
+//                       placeholder="athlete@domain.com"
+//                       value={email}
+//                       onChange={(e) => setEmail(e.target.value)}
+//                       className="w-full bg-zinc-900/80 border border-zinc-800 rounded-xl px-12 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500 font-mono text-sm"
+//                     />
+//                   </div>
+//                   <div className="relative">
+//                     <FaLock className="absolute left-4 top-3.5 w-5 h-5 text-zinc-500" />
+//                     <input
+//                       type="password"
+//                       required
+//                       placeholder="••••••••••••"
+//                       value={password}
+//                       onChange={(e) => setPassword(e.target.value)}
+//                       className="w-full bg-zinc-900/80 border border-zinc-800 rounded-xl px-12 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500 font-mono text-sm"
+//                     />
+//                   </div>
+
+//                   {/* Social Auth */}
+//                   <div className="grid grid-cols-2 gap-3 pt-2">
+//                     <button
+//                       type="button"
+//                       className="flex items-center justify-center space-x-2 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-xl text-xs font-mono text-zinc-300 transition cursor-pointer">
+//                       <FaGoogle className="w-4 h-4" /> <span>Google</span>
+//                     </button>
+//                     <button
+//                       type="button"
+//                       className="flex items-center justify-center space-x-2 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-xl text-xs font-mono text-zinc-300 transition cursor-pointer">
+//                       <FaGithub className="w-4 h-4" /> <span>GitHub</span>
+//                     </button>
+//                   </div>
+
+//                   <button
+//                     type="button"
+//                     onClick={() => setStep(2)}
+//                     className="w-full mt-4 py-3.5 rounded-xl bg-white text-black font-semibold flex items-center justify-center space-x-2 hover:bg-zinc-200 transition cursor-pointer">
+//                     <span>Proceed to Discipline</span>
+//                     <FaArrowRight className="w-4 h-4" />
+//                   </button>
+//                 </div>
+//               )}
+
+//               {step === 2 && (
+//                 <div className="space-y-4">
+//                   <h3 className="text-lg font-bold text-white text-center mb-2">
+//                     Select Core Discipline
+//                   </h3>
+//                   <div className="grid grid-cols-2 gap-3">
+//                     {[
+//                       {
+//                         id: "hypertrophy",
+//                         label: "Hypertrophy",
+//                         desc: "Mass & Power",
+//                         icon: FaFire,
+//                       },
+//                       {
+//                         id: "endurance",
+//                         label: "Endurance",
+//                         desc: "Stamina & VO2",
+//                         icon: FaBolt,
+//                       },
+//                       {
+//                         id: "combat",
+//                         label: "Combat",
+//                         desc: "Agility & Speed",
+//                         icon: FaShieldAlt,
+//                       },
+//                       {
+//                         id: "hybrid",
+//                         label: "Hybrid",
+//                         desc: "Total Athletic",
+//                         icon: FaBullseye,
+//                       },
+//                     ].map((item) => {
+//                       const Icon = item.icon;
+//                       const isSelected = discipline === item.id;
+//                       return (
+//                         <div
+//                           key={item.id}
+//                           onClick={() => setDiscipline(item.id)}
+//                           className={`p-4 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
+//                             isSelected
+//                               ? `${currentTheme.bg} ${currentTheme.border}${currentTheme.glow}`
+//                               : "bg-zinc-900/50 border-zinc-800 hover:border-zinc-700"
+//                           }`}>
+//                           <Icon
+//                             className={`w-5 h-5 ${isSelected ? currentTheme.primary : "text-zinc-500"} mb-2`}
+//                           />
+//                           <div>
+//                             <div className="text-sm font-bold text-white">
+//                               {item.label}
+//                             </div>
+//                             <div className="text-[10px] font-mono text-zinc-400">
+//                               {item.desc}
+//                             </div>
+//                           </div>
+//                         </div>
+//                       );
+//                     })}
+//                   </div>
+
+//                   <div className="flex space-x-3 mt-6">
+//                     <button
+//                       type="button"
+//                       onClick={() => setStep(1)}
+//                       className="px-5 py-3 rounded-xl bg-zinc-900 text-zinc-400 font-semibold hover:bg-zinc-800 transition cursor-pointer text-sm">
+//                       Back
+//                     </button>
+//                     <button
+//                       type="button"
+//                       onClick={() => setStep(3)}
+//                       className="flex-1 py-3 rounded-xl bg-white text-black font-semibold flex items-center justify-center space-x-2 hover:bg-zinc-200 transition cursor-pointer">
+//                       <span>Configure Telemetry</span>
+//                       <FaArrowRight className="w-4 h-4" />
+//                     </button>
+//                   </div>
+//                 </div>
+//               )}
+
+//               {step === 3 && (
+//                 <div className="space-y-5">
+//                   <h3 className="text-lg font-bold text-white text-center mb-2">
+//                     Intensity Calibration
+//                   </h3>
+//                   <div className="bg-zinc-900/60 p-4 rounded-2xl border border-zinc-800 space-y-3">
+//                     <div className="flex justify-between text-sm font-mono">
+//                       <span className="text-zinc-400">
+//                         Weekly Target Threshold
+//                       </span>
+//                       <span className={currentTheme.primary}>
+//                         {intensity} Hours
+//                       </span>
+//                     </div>
+//                     <input
+//                       type="range"
+//                       min="20"
+//                       max="120"
+//                       value={intensity}
+//                       onChange={(e) => setIntensity(e.target.value)}
+//                       className="w-full accent-white cursor-pointer"
+//                     />
+//                   </div>
+
+//                   <div className="flex space-x-3 mt-6">
+//                     <button
+//                       type="button"
+//                       onClick={() => setStep(2)}
+//                       className="px-5 py-3 rounded-xl bg-zinc-900 text-zinc-400 font-semibold hover:bg-zinc-800 transition cursor-pointer text-sm">
+//                       Back
+//                     </button>
+//                     <button
+//                       type="button"
+//                       onClick={handleComplete}
+//                       className="flex-1 py-3 rounded-xl bg-emerald-500 text-black font-bold flex items-center justify-center space-x-2 hover:bg-emerald-400 transition cursor-pointer shadow-lg shadow-emerald-500/20">
+//                       <span>Initialize Profile</span>
+//                       <FaCheckCircle className="w-4 h-4" />
+//                     </button>
+//                   </div>
+//                 </div>
+//               )}
+//             </motion.div>
+//           ) : (
+//             <motion.div
+//               initial={{ scale: 0.8, opacity: 0 }}
+//               animate={{ scale: 1, opacity: 1 }}
+//               className="py-12 text-center space-y-4">
+//               <div className="w-16 h-16 bg-emerald-500/20 border border-emerald-500 text-emerald-400 rounded-full flex items-center justify-center mx-auto animate-bounce">
+//                 <FaCheckCircle className="w-8 h-8" />
+//               </div>
+//               <h3 className="text-xl font-bold text-white tracking-wider">
+//                 SYSTEM ARMED: GRID ONLINE
+//               </h3>
+//               <p className="text-xs font-mono text-zinc-400">
+//                 Profile synchronized successfully. Welcome to elite tier.
+//               </p>
+//             </motion.div>
+//           )}
+//         </AnimatePresence>
+//       </motion.div>
+//     </div>
+//   );
+// }
+
+/**
+ * ============================================================================
+ * Syncxel Studio — Complete Auth Flows Pack (Design 04: Orbit OS Telemetry)
+ * ============================================================================
+ * Dependencies : react, framer-motion, react-icons
+ * Install      : npm install framer-motion react-icons
+ * Features     :
+ *   - Performance HUD authentication & 3-step profile calibration flow
+ *   - Concentric dual-ring SVG telemetry visualizer (Step Progress + Intensity)
+ *   - Discipline-reactive neon themes (Hypertrophy, Endurance, Combat, Hybrid)
+ *   - Step 1 HTML5 validation, password reveal toggle & OAuth fast-track
+ *   - Dual-mode support: standalone full-page view OR dismissible overlay modal
+ * ============================================================================
+ */
+
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  FaShieldAlt,
-  FaHeartbeat,
-  FaFire,
-  FaBolt,
-  FaBullseye,
-  FaArrowRight,
-  FaCheckCircle,
-  FaTimes,
-  FaLock,
-  FaEnvelope,
-  FaGithub,
-  FaGoogle,
-} from "react-icons/fa";
+  FiShield,
+  FiActivity,
+  FiZap,
+  FiTarget,
+  FiArrowRight,
+  FiArrowLeft,
+  FiCheckCircle,
+  FiX,
+  FiLock,
+  FiMail,
+  FiEye,
+  FiEyeOff,
+  FiRefreshCw,
+} from "react-icons/fi";
+import { FaGoogle, FaGithub, FaFireFlameCurved } from "react-icons/fa6";
 
-export default function OrbitOSAuth({ isOpen = true, onClose }) {
+// ============================================================================
+// [1] CONFIGURATION & DATA — Customize HUD branding, disciplines & presets
+// ============================================================================
+
+const HUD_CONFIG = {
+  systemTag: "Orbit OS // Athlete Initializer",
+  readyHeadline: "SYSTEM ARMED: GRID ONLINE",
+  readySubtitle: "Biometric telemetry synchronized. Welcome to elite tier.",
+  footerProtocol: "ORBIT TELEMETRY ENGINE • AES-256 ENCRYPTED",
+};
+
+const DISCIPLINES = [
+  {
+    id: "hypertrophy",
+    label: "Hypertrophy",
+    desc: "Strength & Power Output",
+    icon: FaFireFlameCurved,
+    textClass: "text-rose-400",
+    bgClass: "bg-rose-500",
+    softBgClass: "bg-rose-500/12",
+    borderClass: "border-rose-500/50",
+    glowClass: "shadow-[0_0_25px_rgba(244,63,94,0.22)]",
+    ringHex: "#f43f5e",
+  },
+  {
+    id: "endurance",
+    label: "Endurance",
+    desc: "VO2 Max & Aerobic Stamina",
+    icon: FiZap,
+    textClass: "text-cyan-400",
+    bgClass: "bg-cyan-400",
+    softBgClass: "bg-cyan-400/12",
+    borderClass: "border-cyan-400/50",
+    glowClass: "shadow-[0_0_25px_rgba(34,211,238,0.22)]",
+    ringHex: "#22d3ee",
+  },
+  {
+    id: "combat",
+    label: "Combat",
+    desc: "Explosive Agility & Speed",
+    icon: FiShield,
+    textClass: "text-amber-400",
+    bgClass: "bg-amber-400",
+    softBgClass: "bg-amber-400/12",
+    borderClass: "border-amber-400/50",
+    glowClass: "shadow-[0_0_25px_rgba(251,191,36,0.22)]",
+    ringHex: "#fbbf24",
+  },
+  {
+    id: "hybrid",
+    label: "Hybrid",
+    desc: "Total Athletic Conditioning",
+    icon: FiTarget,
+    textClass: "text-lime-400",
+    bgClass: "bg-lime-400",
+    softBgClass: "bg-lime-400/12",
+    borderClass: "border-lime-400/50",
+    glowClass: "shadow-[0_0_25px_rgba(163,230,53,0.22)]",
+    ringHex: "#a3e635",
+  },
+];
+
+const INTENSITY_PRESETS = [
+  { label: "Base (60%)", value: 60 },
+  { label: "Pro (85%)", value: 85 },
+  { label: "Peak (100%)", value: 100 },
+];
+
+// ============================================================================
+// [2] COMPONENT LOGIC
+// ============================================================================
+
+export default function OrbitOSAuth({
+  isModal = false,
+  isOpen = true,
+  onClose,
+}) {
   const [step, setStep] = useState(1);
-  const [discipline, setDiscipline] = useState("hypertrophy");
+  const [disciplineId, setDisciplineId] = useState("hypertrophy");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [authMethodLabel, setAuthMethodLabel] = useState("Credentials");
   const [intensity, setIntensity] = useState(85);
   const [isSuccess, setIsSuccess] = useState(false);
 
-  // Dynamic accent colors based on discipline
-  const disciplineThemes = {
-    hypertrophy: {
-      primary: "text-rose-500",
-      bg: "bg-rose-500/10",
-      border: "border-rose-500/50",
-      glow: "shadow-[0_0_30px_rgba(244,63,94,0.3)]",
-      ringColor: "#f43f5e",
-    },
-    endurance: {
-      primary: "text-cyan-400",
-      bg: "bg-cyan-400/10",
-      border: "border-cyan-400/50",
-      glow: "shadow-[0_0_30px_rgba(34,211,238,0.3)]",
-      ringColor: "#22d3ee",
-    },
-    combat: {
-      primary: "text-amber-400",
-      bg: "bg-amber-400/10",
-      border: "border-amber-400/50",
-      glow: "shadow-[0_0_30px_rgba(251,191,36,0.3)]",
-      ringColor: "#fbbf24",
-    },
-    hybrid: {
-      primary: "text-lime-400",
-      bg: "bg-lime-400/10",
-      border: "border-lime-400/50",
-      glow: "shadow-[0_0_30px_rgba(163,230,53,0.3)]",
-      ringColor: "#a3e635",
-    },
+  const currentTheme =
+    DISCIPLINES.find((d) => d.id === disciplineId) || DISCIPLINES[0];
+
+  // Outer SVG ring geometry (r = 78 -> circumference = 490.09)
+  const outerRadius = 78;
+  const outerCircumference = 2 * Math.PI * outerRadius;
+  const outerProgress = isSuccess ? 100 : Math.round((step / 3) * 100);
+  const outerOffset =
+    outerCircumference - (outerCircumference * outerProgress) / 100;
+
+  // Inner SVG ring geometry (r = 62 -> circumference = 389.56)
+  const innerRadius = 62;
+  const innerCircumference = 2 * Math.PI * innerRadius;
+  const innerOffset =
+    innerCircumference - (innerCircumference * intensity) / 100;
+
+  // [EFFECT]: Escape key support when rendered in modal mode
+  useEffect(() => {
+    if (!isModal || !isOpen) return;
+    const handleEsc = (e) => {
+      if (e.key === "Escape" && onClose) onClose();
+    };
+    window.addEventListener("keydown", handleEsc);
+    return () => window.removeEventListener("keydown", handleEsc);
+  }, [isModal, isOpen, onClose]);
+
+  if (isModal && !isOpen) return null;
+
+  // [HANDLER]: Step 1 credentials submission
+  const handleCredentialsNext = (e) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setAuthMethodLabel("Email & Key");
+    setStep(2);
   };
 
-  const currentTheme = disciplineThemes[discipline];
-  const ringProgress = (step / 3) * 100;
+  // [HANDLER]: OAuth provider fast-track
+  const handleOAuthFastTrack = (provider) => {
+    setAuthMethodLabel(`${provider} OAuth`);
+    if (!email.trim()) {
+      setEmail(`athlete@${provider.toLowerCase()}.io`);
+    }
+    setStep(2);
+  };
 
+  // [HANDLER]: Finalize profile calibration
   const handleComplete = (e) => {
     e.preventDefault();
     setIsSuccess(true);
-    setTimeout(() => {
-      if (onClose) onClose();
-    }, 2500);
   };
 
-  if (!isOpen) return null;
+  // [HANDLER]: Reset HUD back to Step 1
+  const handleResetHud = () => {
+    setStep(1);
+    setIsSuccess(false);
+    setPassword("");
+    setShowPassword(false);
+    setAuthMethodLabel("Credentials");
+  };
+
+  const wrapperClasses = isModal
+    ? "fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-xl p-4 overflow-y-auto"
+    : "relative min-h-screen w-full flex items-center justify-center bg-[#040406] p-4 sm:p-6 overflow-hidden";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-xl p-4 overflow-hidden">
-      {/* Background Cosmic Particle Grid */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
+    <div className={`${wrapperClasses} font-sans select-none`}>
+      {/* Cosmic Telemetry Grid & Discipline Aura */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:28px_28px] pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] rounded-full blur-[140px] opacity-20 transition-colors duration-700 pointer-events-none"
+        style={{ backgroundColor: currentTheme.ringHex }}
+      />
 
+      {/* ==================== MAIN ORBIT OS HUD CARD ==================== */}
       <motion.div
-        initial={{ scale: 0.9, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        exit={{ scale: 0.9, opacity: 0 }}
-        className="relative w-full max-w-xl bg-zinc-950 border border-zinc-800 rounded-3xl p-8 overflow-hidden shadow-2xl">
-        {/* Close Button */}
-        <button
-          onClick={onClose}
-          className="absolute top-6 right-6 z-20 p-2.5 rounded-full bg-zinc-900 text-zinc-400 hover:text-white hover:bg-zinc-800 transition cursor-pointer">
-          <FaTimes className="w-5 h-5" />
-        </button>
+        initial={{ scale: 0.95, opacity: 0, y: 12 }}
+        animate={{ scale: 1, opacity: 1, y: 0 }}
+        exit={{ scale: 0.95, opacity: 0, y: 12 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        className="relative w-full max-w-lg bg-[#0b0b0e] border border-zinc-800/90 rounded-3xl p-6 sm:p-8 overflow-hidden shadow-[0_25px_75px_rgba(0,0,0,0.9)]">
+        {/* Optional Modal Close Button */}
+        {isModal && onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close telemetry modal"
+            className="absolute top-5 right-5 z-20 p-2 rounded-full bg-zinc-900 text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer">
+            <FiX className="w-4 h-4" />
+          </button>
+        )}
 
-        {/* Header HUD */}
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center space-x-2">
-            <div
-              className={`w-3 h-3 rounded-full animate-ping ${currentTheme.primary.replace("text-", "bg-")}`}
+        {/* Top HUD Status Bar */}
+        <div
+          className={`flex items-center justify-between gap-2 mb-6 ${
+            isModal ? "pr-10" : ""
+          }`}>
+          <div className="flex items-center space-x-2.5 min-w-0">
+            <span
+              className={`w-2.5 h-2.5 rounded-full animate-pulse shrink-0 ${currentTheme.bgClass}`}
             />
-            <span className="text-xs font-mono uppercase tracking-widest text-zinc-400">
-              Orbit OS // Athlete Initializer
+            <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-400 truncate">
+              {HUD_CONFIG.systemTag}
             </span>
           </div>
-          <span className="text-xs font-mono text-zinc-500">
-            STEP 0{step} / 03
+
+          <span className="text-[11px] font-mono text-zinc-400 bg-zinc-900/90 border border-zinc-800 px-2.5 py-0.5 rounded-full shrink-0">
+            {isSuccess ? "ONLINE" : `STEP 0${step} / 03`}
           </span>
         </div>
 
-        {/* Concentric Activity Rings Visualizer */}
-        <div className="relative w-48 h-48 mx-auto mb-8 flex items-center justify-center">
-          <svg className="w-full h-full transform -rotate-90">
+        {/* ==================== CONCENTRIC DUAL-RING TELEMETRY VISUALIZER ==================== */}
+        <div className="relative w-44 h-44 sm:w-48 sm:h-48 mx-auto mb-7 flex items-center justify-center">
+          <svg
+            viewBox="0 0 192 192"
+            className="w-full h-full transform -rotate-90"
+            aria-hidden="true">
+            {/* Outer Track & Step Progress Ring */}
             <circle
               cx="96"
               cy="96"
-              r="80"
-              stroke="currentColor"
-              strokeWidth="8"
-              className="text-zinc-900"
+              r={outerRadius}
+              stroke="#18181b"
+              strokeWidth="7"
               fill="none"
             />
-            <circle
+            <motion.circle
               cx="96"
               cy="96"
-              r="80"
-              stroke={currentTheme.ringColor}
-              strokeWidth="8"
-              strokeDasharray={502.4}
-              strokeDashoffset={502.4 - (502.4 * ringProgress) / 100}
+              r={outerRadius}
+              stroke={currentTheme.ringHex}
+              strokeWidth="7"
+              strokeDasharray={outerCircumference}
+              animate={{ strokeDashoffset: outerOffset }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               strokeLinecap="round"
               fill="none"
-              className="transition-all duration-700 ease-out"
+            />
+
+            {/* Inner Track & Intensity Calibration Ring */}
+            <circle
+              cx="96"
+              cy="96"
+              r={innerRadius}
+              stroke="#18181b"
+              strokeWidth="4"
+              fill="none"
+            />
+            <motion.circle
+              cx="96"
+              cy="96"
+              r={innerRadius}
+              stroke={currentTheme.ringHex}
+              strokeOpacity="0.45"
+              strokeWidth="4"
+              strokeDasharray={innerCircumference}
+              animate={{ strokeDashoffset: innerOffset }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
+              strokeLinecap="round"
+              fill="none"
             />
           </svg>
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <FaHeartbeat
-              className={`w-8 h-8 ${currentTheme.primary} mb-1 animate-pulse`}
+
+          {/* Center HUD Readout */}
+          <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+            <FiActivity
+              className={`w-6 h-6 sm:w-7 sm:h-7 ${currentTheme.textClass} mb-1 animate-pulse`}
             />
-            <span className="text-2xl font-black text-white tracking-tighter">
-              {Math.round(ringProgress)}%
+            <span className="text-2xl sm:text-3xl font-black text-white tracking-tight [font-variant-numeric:tabular-nums]">
+              {outerProgress}%
             </span>
-            <span className="text-[10px] uppercase font-mono text-zinc-500">
-              Sync Active
+            <span className="text-[10px] uppercase font-mono tracking-wider text-zinc-400">
+              {currentTheme.label}
             </span>
           </div>
         </div>
 
-        {/* Form Body */}
+        {/* ==================== MULTI-STEP FORM BODY ==================== */}
         <AnimatePresence mode="wait">
           {!isSuccess ? (
             <motion.div
-              key={step}
-              initial={{ x: 20, opacity: 0 }}
+              key={`orbit-step-${step}`}
+              initial={{ x: 18, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
-              exit={{ x: -20, opacity: 0 }}
-              transition={{ duration: 0.3 }}>
+              exit={{ x: -18, opacity: 0 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}>
+              {/* ---------- STEP 1: CREDENTIALS & OAUTH ---------- */}
               {step === 1 && (
-                <div className="space-y-4">
-                  <h3 className="text-lg font-bold text-white text-center mb-2">
-                    Initialize Credentials
-                  </h3>
-                  <div className="relative">
-                    <FaEnvelope className="absolute left-4 top-3.5 w-5 h-5 text-zinc-500" />
-                    <input
-                      type="email"
-                      required
-                      placeholder="athlete@domain.com"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="w-full bg-zinc-900/80 border border-zinc-800 rounded-xl px-12 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500 font-mono text-sm"
-                    />
-                  </div>
-                  <div className="relative">
-                    <FaLock className="absolute left-4 top-3.5 w-5 h-5 text-zinc-500" />
-                    <input
-                      type="password"
-                      required
-                      placeholder="••••••••••••"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      className="w-full bg-zinc-900/80 border border-zinc-800 rounded-xl px-12 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500 font-mono text-sm"
-                    />
+                <form onSubmit={handleCredentialsNext} className="space-y-4">
+                  <div className="text-center mb-3">
+                    <h2 className="text-lg font-bold text-white">
+                      Initialize Athlete Credentials
+                    </h2>
+                    <p className="text-xs font-mono text-zinc-500 mt-0.5">
+                      Authenticate to sync biometric baselines.
+                    </p>
                   </div>
 
-                  {/* Social Auth */}
-                  <div className="grid grid-cols-2 gap-3 pt-2">
+                  <div className="space-y-3">
+                    <div className="relative">
+                      <label htmlFor="orbit-email" className="sr-only">
+                        Athlete email
+                      </label>
+                      <FiMail
+                        className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 pointer-events-none"
+                        aria-hidden="true"
+                      />
+                      <input
+                        id="orbit-email"
+                        type="email"
+                        required
+                        placeholder="athlete@domain.com"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        className="w-full bg-zinc-900/85 border border-zinc-800 rounded-xl pl-11 pr-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500 font-mono text-xs sm:text-sm transition-colors"
+                      />
+                    </div>
+
+                    <div className="relative">
+                      <label htmlFor="orbit-password" className="sr-only">
+                        Access key password
+                      </label>
+                      <FiLock
+                        className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 pointer-events-none"
+                        aria-hidden="true"
+                      />
+                      <input
+                        id="orbit-password"
+                        type={showPassword ? "text" : "password"}
+                        required
+                        minLength={6}
+                        placeholder="••••••••••••"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        className="w-full bg-zinc-900/85 border border-zinc-800 rounded-xl pl-11 pr-10 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-zinc-500 font-mono text-xs sm:text-sm transition-colors"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword((prev) => !prev)}
+                        aria-label={
+                          showPassword ? "Hide password" : "Show password"
+                        }
+                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-200 transition-colors cursor-pointer">
+                        {showPassword ? (
+                          <FiEyeOff className="w-4 h-4" />
+                        ) : (
+                          <FiEye className="w-4 h-4" />
+                        )}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* OAuth Fast-Track Buttons */}
+                  <div className="grid grid-cols-2 gap-3 pt-1">
                     <button
                       type="button"
-                      className="flex items-center justify-center space-x-2 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-xl text-xs font-mono text-zinc-300 transition cursor-pointer">
-                      <FaGoogle className="w-4 h-4" /> <span>Google</span>
+                      onClick={() => handleOAuthFastTrack("Google")}
+                      className="flex items-center justify-center gap-2 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-xl text-xs font-mono text-zinc-300 transition-colors cursor-pointer">
+                      <FaGoogle className="w-3.5 h-3.5" />
+                      <span>Google</span>
                     </button>
+
                     <button
                       type="button"
-                      className="flex items-center justify-center space-x-2 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-xl text-xs font-mono text-zinc-300 transition cursor-pointer">
-                      <FaGithub className="w-4 h-4" /> <span>GitHub</span>
+                      onClick={() => handleOAuthFastTrack("GitHub")}
+                      className="flex items-center justify-center gap-2 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-xl text-xs font-mono text-zinc-300 transition-colors cursor-pointer">
+                      <FaGithub className="w-3.5 h-3.5" />
+                      <span>GitHub</span>
                     </button>
                   </div>
 
                   <button
-                    type="button"
-                    onClick={() => setStep(2)}
-                    className="w-full mt-4 py-3.5 rounded-xl bg-white text-black font-semibold flex items-center justify-center space-x-2 hover:bg-zinc-200 transition cursor-pointer">
+                    type="submit"
+                    className="w-full mt-2 py-3.5 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-lg shadow-white/5">
                     <span>Proceed to Discipline</span>
-                    <FaArrowRight className="w-4 h-4" />
+                    <FiArrowRight className="w-4 h-4" />
                   </button>
-                </div>
+                </form>
               )}
 
+              {/* ---------- STEP 2: SELECT CORE DISCIPLINE ---------- */}
               {step === 2 && (
                 <div className="space-y-4">
-                  <h3 className="text-lg font-bold text-white text-center mb-2">
-                    Select Core Discipline
-                  </h3>
-                  <div className="grid grid-cols-2 gap-3">
-                    {[
-                      {
-                        id: "hypertrophy",
-                        label: "Hypertrophy",
-                        desc: "Mass & Power",
-                        icon: FaFire,
-                      },
-                      {
-                        id: "endurance",
-                        label: "Endurance",
-                        desc: "Stamina & VO2",
-                        icon: FaBolt,
-                      },
-                      {
-                        id: "combat",
-                        label: "Combat",
-                        desc: "Agility & Speed",
-                        icon: FaShieldAlt,
-                      },
-                      {
-                        id: "hybrid",
-                        label: "Hybrid",
-                        desc: "Total Athletic",
-                        icon: FaBullseye,
-                      },
-                    ].map((item) => {
-                      const Icon = item.icon;
-                      const isSelected = discipline === item.id;
+                  <div className="text-center mb-3">
+                    <h2 className="text-lg font-bold text-white">
+                      Select Core Discipline
+                    </h2>
+                    <p className="text-xs font-mono text-zinc-500 mt-0.5">
+                      Calibrates ring telemetry and recovery zones.
+                    </p>
+                  </div>
+
+                  <div
+                    role="group"
+                    aria-label="Athletic discipline"
+                    className="grid grid-cols-2 gap-3">
+                    {DISCIPLINES.map((item) => {
+                      const IconComponent = item.icon;
+                      const isSelected = disciplineId === item.id;
+
                       return (
-                        <div
+                        <button
                           key={item.id}
-                          onClick={() => setDiscipline(item.id)}
-                          className={`p-4 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
+                          type="button"
+                          aria-pressed={isSelected}
+                          onClick={() => setDisciplineId(item.id)}
+                          className={`text-left p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                             isSelected
-                              ? `${currentTheme.bg} ${currentTheme.border}${currentTheme.glow}`
+                              ? `${item.softBgClass} ${item.borderClass} ${item.glowClass}`
                               : "bg-zinc-900/50 border-zinc-800 hover:border-zinc-700"
                           }`}>
-                          <Icon
-                            className={`w-5 h-5 ${isSelected ? currentTheme.primary : "text-zinc-500"} mb-2`}
+                          <IconComponent
+                            className={`w-5 h-5 mb-2.5 ${
+                              isSelected ? item.textClass : "text-zinc-500"
+                            }`}
                           />
                           <div>
                             <div className="text-sm font-bold text-white">
                               {item.label}
                             </div>
-                            <div className="text-[10px] font-mono text-zinc-400">
+                            <div className="text-[11px] font-mono text-zinc-400 mt-0.5">
                               {item.desc}
                             </div>
                           </div>
-                        </div>
+                        </button>
                       );
                     })}
                   </div>
 
-                  <div className="flex space-x-3 mt-6">
+                  <div className="flex items-center gap-3 pt-2">
                     <button
                       type="button"
                       onClick={() => setStep(1)}
-                      className="px-5 py-3 rounded-xl bg-zinc-900 text-zinc-400 font-semibold hover:bg-zinc-800 transition cursor-pointer text-sm">
-                      Back
+                      className="px-4 py-3 rounded-xl bg-zinc-900 text-zinc-300 font-semibold hover:bg-zinc-800 transition-colors cursor-pointer text-xs inline-flex items-center gap-1.5">
+                      <FiArrowLeft className="w-3.5 h-3.5" />
+                      <span>Back</span>
                     </button>
+
                     <button
                       type="button"
                       onClick={() => setStep(3)}
-                      className="flex-1 py-3 rounded-xl bg-white text-black font-semibold flex items-center justify-center space-x-2 hover:bg-zinc-200 transition cursor-pointer">
+                      className="flex-1 py-3 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer">
                       <span>Configure Telemetry</span>
-                      <FaArrowRight className="w-4 h-4" />
+                      <FiArrowRight className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
               )}
 
+              {/* ---------- STEP 3: INTENSITY CALIBRATION ---------- */}
               {step === 3 && (
-                <div className="space-y-5">
-                  <h3 className="text-lg font-bold text-white text-center mb-2">
-                    Intensity Calibration
-                  </h3>
-                  <div className="bg-zinc-900/60 p-4 rounded-2xl border border-zinc-800 space-y-3">
-                    <div className="flex justify-between text-sm font-mono">
-                      <span className="text-zinc-400">
-                        Weekly Target Threshold
-                      </span>
-                      <span className={currentTheme.primary}>
-                        {intensity} Hours
-                      </span>
-                    </div>
-                    <input
-                      type="range"
-                      min="20"
-                      max="120"
-                      value={intensity}
-                      onChange={(e) => setIntensity(e.target.value)}
-                      className="w-full accent-white cursor-pointer"
-                    />
+                <form onSubmit={handleComplete} className="space-y-5">
+                  <div className="text-center mb-2">
+                    <h2 className="text-lg font-bold text-white">
+                      Intensity Calibration
+                    </h2>
+                    <p className="text-xs font-mono text-zinc-500 mt-0.5">
+                      Adjust inner telemetry ring to your target load zone.
+                    </p>
                   </div>
 
-                  <div className="flex space-x-3 mt-6">
+                  <div className="bg-zinc-900/70 p-4 sm:p-5 rounded-2xl border border-zinc-800 space-y-4">
+                    <div className="flex justify-between items-baseline text-xs sm:text-sm font-mono">
+                      <span className="text-zinc-400">
+                        Target Output Threshold
+                      </span>
+                      <span
+                        className={`text-base font-extrabold [font-variant-numeric:tabular-nums] ${currentTheme.textClass}`}>
+                        {intensity}% Capacity
+                      </span>
+                    </div>
+
+                    <label htmlFor="orbit-intensity-slider" className="sr-only">
+                      Target intensity threshold percentage
+                    </label>
+                    <input
+                      id="orbit-intensity-slider"
+                      type="range"
+                      min={40}
+                      max={100}
+                      step={5}
+                      value={intensity}
+                      onChange={(e) => setIntensity(Number(e.target.value))}
+                      className="w-full accent-white cursor-pointer"
+                    />
+
+                    {/* Quick Intensity Presets */}
+                    <div className="grid grid-cols-3 gap-2 pt-1">
+                      {INTENSITY_PRESETS.map((preset) => (
+                        <button
+                          key={preset.value}
+                          type="button"
+                          onClick={() => setIntensity(preset.value)}
+                          className={`py-1.5 rounded-lg text-[11px] font-mono border transition-colors cursor-pointer ${
+                            intensity === preset.value
+                              ? `${currentTheme.softBgClass} ${currentTheme.borderClass} ${currentTheme.textClass} font-bold`
+                              : "bg-zinc-950/60 border-zinc-800 text-zinc-400 hover:text-white"
+                          }`}>
+                          {preset.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3 pt-1">
                     <button
                       type="button"
                       onClick={() => setStep(2)}
-                      className="px-5 py-3 rounded-xl bg-zinc-900 text-zinc-400 font-semibold hover:bg-zinc-800 transition cursor-pointer text-sm">
-                      Back
+                      className="px-4 py-3 rounded-xl bg-zinc-900 text-zinc-300 font-semibold hover:bg-zinc-800 transition-colors cursor-pointer text-xs inline-flex items-center gap-1.5">
+                      <FiArrowLeft className="w-3.5 h-3.5" />
+                      <span>Back</span>
                     </button>
+
                     <button
-                      type="button"
-                      onClick={handleComplete}
-                      className="flex-1 py-3 rounded-xl bg-emerald-500 text-black font-bold flex items-center justify-center space-x-2 hover:bg-emerald-400 transition cursor-pointer shadow-lg shadow-emerald-500/20">
+                      type="submit"
+                      className="flex-1 py-3.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-lg shadow-emerald-500/20">
                       <span>Initialize Profile</span>
-                      <FaCheckCircle className="w-4 h-4" />
+                      <FiCheckCircle className="w-4 h-4" />
                     </button>
                   </div>
-                </div>
+                </form>
               )}
             </motion.div>
           ) : (
+            /* ==================== ARMED CONFIRMATION VIEW ==================== */
             <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
+              key="orbit-armed"
+              initial={{ scale: 0.92, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="py-12 text-center space-y-4">
-              <div className="w-16 h-16 bg-emerald-500/20 border border-emerald-500 text-emerald-400 rounded-full flex items-center justify-center mx-auto animate-bounce">
-                <FaCheckCircle className="w-8 h-8" />
+              transition={{ duration: 0.3 }}
+              className="py-6 text-center space-y-4">
+              <div className="w-14 h-14 bg-emerald-500/15 border border-emerald-400/50 text-emerald-400 rounded-full flex items-center justify-center mx-auto shadow-[0_0_25px_rgba(52,211,153,0.25)]">
+                <FiCheckCircle className="w-7 h-7" />
               </div>
-              <h3 className="text-xl font-bold text-white tracking-wider">
-                SYSTEM ARMED: GRID ONLINE
-              </h3>
-              <p className="text-xs font-mono text-zinc-400">
-                Profile synchronized successfully. Welcome to elite tier.
-              </p>
+
+              <div className="space-y-1.5">
+                <h2 className="text-lg sm:text-xl font-bold text-white tracking-wider">
+                  {HUD_CONFIG.readyHeadline}
+                </h2>
+                <p className="text-xs font-mono text-zinc-400 max-w-xs mx-auto leading-relaxed">
+                  {currentTheme.label} ({intensity}% load) • Verified via{" "}
+                  {authMethodLabel}
+                </p>
+              </div>
+
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={handleResetHud}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-[11px] font-mono text-zinc-300 hover:text-white transition-colors cursor-pointer">
+                  <FiRefreshCw className="w-3 h-3" />
+                  <span>Re-Calibrate HUD</span>
+                </button>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Bottom HUD Protocol Footer */}
+        <div className="text-[10px] font-mono text-zinc-600 text-center pt-6 mt-6 border-t border-zinc-900">
+          {HUD_CONFIG.footerProtocol}
+        </div>
       </motion.div>
     </div>
   );
